@@ -34,7 +34,7 @@ JavaFX desktop application for managing library operations without a database (p
 - **`models/LibraryItemFactory.java`** *(factory)*: `fromCsvRow(String line)` parses `;`-delimited CSV lines (`BOOK;...` or `MAGAZINE;...`) into concrete `LibraryItem` instances.
 - **`models/DataStore.java`** *(singleton)*: Holds `List<LibraryItem>` (`ArrayList<LibraryItem>`) and `List<DataChangeListener>`, enforces unique item IDs, and notifies observers on changes.
 - **`models/DataChangeListener.java`** *(observer interface)*: Declares `void onDataChanged()`.
-- **`views/ItemTab.java`** *(JavaFX `Tab`)*: Form for `BOOK`/`MAGAZINE`, `ListView<LibraryItem>`, `Add`, `Delete`, `Save`, `Load`, and `Total Late Fees` controls.
+- **`views/ItemTab.java`** *(JavaFX `Tab`)*: Form for `BOOK`/`MAGAZINE`, `ListView<LibraryItem>`, `Add`, `Delete`, `Save`, `Load`, `Calc Late Fee`, and `Calc Total Late` controls.
 - **`controllers/ItemController.java`**: Implements `DataChangeListener`; connects `ItemTab` UI events (via lambdas) to `DataStore` and CSV persistence (`data/items.csv`).
 - **`LibraryMain.java`**: JavaFX `Application` entry point hosting `TabPane` with `ItemTab`.
 
@@ -46,10 +46,10 @@ JavaFX desktop application for managing library operations without a database (p
 | :--- | :--- | :--- |
 | **R1** | Encapsulation | `models/LibraryItem.java`, `models/Book.java`, `models/Magazine.java`: all fields are `private`; constructors and setters validate inputs. |
 | **R2** | Inheritance & Abstraction | `models/LibraryItem.java` (abstract) with subclasses `models/Book.java` and `models/Magazine.java` calling `super(...)` and overriding `calculateLateFee(int)` with distinct rules. |
-| **R3** | Polymorphism | `controllers/ItemController.java`, `calcTotalFees()`: loops over `List<LibraryItem>` from `DataStore` and calls `calculateLateFee(days)`. |
+| **R3** | Polymorphism | `controllers/ItemController.java`, `calcAllTotalFees()`: loops over `List<LibraryItem>` from `DataStore` and calls `calculateLateFee(days)`. |
 | **R4** | Interface | `models/Exportable.java`, implemented by `models/LibraryItem.java` (`Book`, `Magazine`). **Pending:** Must also be implemented by at least one other module. |
 | **R5** | Collections & Generics | `models/DataStore.java` stores `List<LibraryItem>` (`ArrayList<LibraryItem>`) and `List<DataChangeListener>` with generic types (no raw types). |
-| **R6** | Custom Exceptions | `models/InvalidItemException.java`; thrown in `LibraryItem`, `Book`, `Magazine`, and `LibraryItemFactory`; caught in `controllers/ItemController.java` (`addItem()`, `calcTotalFees()`, `loadCsv()`) and displayed via JavaFX `Alert`. |
+| **R6** | Custom Exceptions | `models/InvalidItemException.java`; thrown in `LibraryItem`, `Book`, `Magazine`, and `LibraryItemFactory`; caught in `controllers/ItemController.java` (`addItem()`, `calcTotalFees()`, `calcAllTotalFees()`, `loadCsv()`) and displayed via JavaFX `Alert`. |
 | **R7** | File I/O | `controllers/ItemController.java`, `saveCsv()` and `loadCsv()` reading/writing `data/items.csv`; missing file does not crash the app. Sample data in `data/items.csv`. |
 | **R8** | JavaFX GUI & Lambdas | `LibraryMain.java` (`TabPane`), `views/ItemTab.java` (form, `ListView`, `Add`/`Delete`/`Save`/`Load` buttons), `controllers/ItemController.java` (lambda event handlers `e -> ...`). **Pending:** Other 4 module tabs. |
 | **R9** | MVC Separation | Model classes in `models/` have zero `javafx` imports; GUI in `views/` and `controllers/`. |

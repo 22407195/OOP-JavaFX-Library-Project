@@ -28,6 +28,7 @@ public class ItemController implements DataChangeListener {
     view.feeBtn.setOnAction(e -> calcTotalFees());
     view.saveBtn.setOnAction(e -> saveCsv());
     view.loadBtn.setOnAction(e -> loadCsv(true));
+    view.totalLateFeeBtn.setOnAction(e -> calcAllTotalFees());
 
     updateFields();
     loadCsv(false);
@@ -101,17 +102,34 @@ public class ItemController implements DataChangeListener {
   }
 
   private void calcTotalFees() {
+    LibraryItem selected = view.listView.getSelectionModel().getSelectedItem();
+    if (selected == null) {
+      showError("Please select an item from the list first.");
+      return;
+    }
+
     try {
       int days = Integer.parseInt(view.daysLateField.getText().trim());
-      double total = 0.0;
-      for (LibraryItem item : store.getItems()) {
-        total += item.calculateLateFee(days);
-      }
-      view.totalLabel.setText(String.format("Total: $%.2f", total));
+      double fee = selected.calculateLateFee(days);
+      view.totalLabel.setText(String.format("%s: $%.2f", selected.getItemId(), fee));
     } catch (NumberFormatException ex) {
       showError("Days late must be a whole number.");
     } catch (InvalidItemException ex) {
       showError(ex.getMessage());
+    }
+  }
+
+  public void calcAllTotalFees() {
+    double total = 0.0;
+    try {
+      int days = Integer.parseInt(view.daysLateField.getText().trim());
+      for (LibraryItem item : store.getItems()) {
+        total += item.calculateLateFee(days);
+      }
+      view.totalAllLable.setText(String.format("Total Late For All: $%.2f", total));
+
+    } catch (InvalidItemException e) {
+      showError(e.getMessage());
     }
   }
 

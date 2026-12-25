@@ -31,11 +31,13 @@ public class ItemTab extends Tab {
 
   public Button addBtn = new Button("Add");
   public Button deleteBtn = new Button("Delete");
-  public Button feeBtn = new Button("Total Late Fees");
+  public Button feeBtn = new Button("Calc Late Fee");
+  public Button totalLateFeeBtn = new Button("Calc Total Late");
   public Button saveBtn = new Button("Save");
   public Button loadBtn = new Button("Load");
   public TextField daysLateField = new TextField("5");
   public Label totalLabel = new Label("Total: $0.00");
+  public Label totalAllLable = new Label("Total Late All: $0.00");
 
   public ListView<LibraryItem> listView = new ListView<>();
 
@@ -77,7 +79,7 @@ public class ItemTab extends Tab {
             new HBox(6, saveBtn, loadBtn));
     form.setPrefWidth(220);
 
-    HBox bottom = new HBox(8, new Label("Days Late:"), daysLateField, feeBtn, totalLabel);
+    HBox bottom = new HBox(8, new Label("Days Late:"), daysLateField, new VBox(feeBtn,totalLateFeeBtn), new VBox(totalLabel,totalAllLable));
     VBox right = new VBox(8, listView, bottom);
     right.setPrefWidth(550);
 
