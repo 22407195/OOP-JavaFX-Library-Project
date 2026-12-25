@@ -12,14 +12,15 @@ import views.ItemTab;
  *
  * @author Iliya Ahmadi Poorzadeh
  */
-public class ItemController {
+public class ItemController implements DataChangeListener {
 
   private static final String FILE = "data/items.csv";
   private final ItemTab view;
-  private final List<LibraryItem> items = new ArrayList<>();
+  private final DataStore store = DataStore.getInstance();
 
   public ItemController(ItemTab view) {
     this.view = view;
+    store.addListener(this);
 
     view.typeBox.setOnAction(e -> updateFields());
     view.addBtn.setOnAction(e -> addItem());
@@ -30,6 +31,11 @@ public class ItemController {
 
     updateFields();
     loadCsv(false);
+  }
+
+  @Override
+  public void onDataChanged() {
+    view.listView.getItems().setAll(store.getItems());
   }
 
   private void updateFields() {
@@ -46,7 +52,7 @@ public class ItemController {
   private void addItem() {
     String type = view.typeBox.getValue();
     if (type == null) {
-      showAlert("Please select BOOK or MAGAZINE first.");
+      showError("Please select BOOK or MAGAZINE first.");
       return;
     }
 
@@ -79,44 +85,50 @@ public class ItemController {
                 view.archivedBox.isSelected());
       }
 
-      items.add(item);
-      view.listView.getItems().setAll(items);
+      store.addItem(item);
     } catch (NumberFormatException ex) {
-      showAlert("Please enter valid numbers.");
+      showError("Please enter valid numbers.");
     } catch (InvalidItemException ex) {
-      showAlert(ex.getMessage());
+      showError(ex.getMessage());
     }
   }
 
   private void deleteItem() {
     LibraryItem selected = view.listView.getSelectionModel().getSelectedItem();
     if (selected != null) {
-      items.remove(selected);
-      view.listView.getItems().setAll(items);
+      store.removeItem(selected);
     }
   }
 
   private void calcTotalFees() {
     try {
       int days = Integer.parseInt(view.daysLateField.getText().trim());
-      double total = 0;
-      for (LibraryItem item : items) {
+      double total = 0.0;
+      for (LibraryItem item : store.getItems()) {
         total += item.calculateLateFee(days);
       }
       view.totalLabel.setText(String.format("Total: $%.2f", total));
-    } catch (Exception ex) {
-      showAlert(ex.getMessage());
+    } catch (NumberFormatException ex) {
+      showError("Days late must be a whole number.");
+    } catch (InvalidItemException ex) {
+      showError(ex.getMessage());
     }
   }
 
   private void saveCsv() {
-    try (PrintWriter out = new PrintWriter(new FileWriter(FILE))) {
-      for (LibraryItem item : items) {
+    File f = new File(FILE);
+    File parent = f.getParentFile();
+    if (parent != null && !parent.exists()) {
+      parent.mkdirs();
+    }
+
+    try (PrintWriter out = new PrintWriter(new FileWriter(f))) {
+      for (LibraryItem item : store.getItems()) {
         out.println(item.toCsvRow());
       }
-      showAlert("Saved " + items.size() + " item(s) to:\n" + new File(FILE).getAbsolutePath());
+      showInfo("Saved " + store.getItems().size() + " item(s) to:\n" + f.getAbsolutePath());
     } catch (IOException ex) {
-      showAlert("Save failed: " + ex.getMessage());
+      showError("Save failed: " + ex.getMessage());
     }
   }
 
@@ -124,27 +136,31 @@ public class ItemController {
     File f = new File(FILE);
     if (!f.exists()) {
       if (showMissingAlert) {
-        String msg = "File not found at:\n" + f.getAbsolutePath();
-        showAlert(msg);
+        showError("File not found at:\n" + f.getAbsolutePath());
       }
       return;
     }
 
-    items.clear();
+    List<LibraryItem> loaded = new ArrayList<>();
     try (BufferedReader in = new BufferedReader(new FileReader(f))) {
       String line;
       while ((line = in.readLine()) != null) {
         if (!line.trim().isEmpty()) {
-          items.add(LibraryItemFactory.fromCsvRow(line));
+          loaded.add(LibraryItemFactory.fromCsvRow(line));
         }
       }
-      view.listView.getItems().setAll(items);
+      store.setItems(loaded);
     } catch (IOException | InvalidItemException ex) {
-      showAlert("Load failed: " + ex.getMessage());
+      showError("Load failed: " + ex.getMessage());
     }
   }
 
-  private void showAlert(String msg) {
+  private void showError(String msg) {
+    Alert alert = new Alert(Alert.AlertType.ERROR, msg);
+    alert.showAndWait();
+  }
+
+  private void showInfo(String msg) {
     Alert alert = new Alert(Alert.AlertType.INFORMATION, msg);
     alert.showAndWait();
   }
