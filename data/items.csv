@@ -1,10 +1,8 @@
-BOOK;I001;Effective Java;45.00;2018;Joshua Bloch;978-0-13-468599-1;416
-BOOK;I002;Pocket Study Guide;2.00;2021;A. Smith;978-1-23-456789-7;64
-BOOK;I003;Clean Code;38.50;2008;Robert C. Martin;978-0-13-235088-4;464
-BOOK;I004;Design, Testing and Refactoring;52.00;2026;E. Kaya;978-0-00-000101-6;340
+BOOK;I001;Effective Java;45.00;2018;Joshua Bloch;9780134685991;416
+BOOK;I002;Pocket Study Guide;2.00;2021;A. Smith;9781234567897;64
+BOOK;I003;Clean Code;38.50;2008;Robert C. Martin;9780132350884;464
+BOOK;I004;Design, Testing and Refactoring;52.00;2026;E. Kaya;9780000001016;340
 BOOK;I005;Legacy Systems Handbook;29.99;1999;L. Bennett;123456789X;288
 MAGAZINE;I006;IEEE Spectrum;12.00;2026;11;November;false
 MAGAZINE;I007;National Geographic Archive;15.00;2024;4;April;true
 MAGAZINE;I008;ACM Queue;10.50;2025;2;February;false
-MAGAZINE;I009;Science, Tech and Society;18.00;2023;9;September;true
-MAGAZINE;I010;Communications Quarterly;9.75;2026;1;January;false
