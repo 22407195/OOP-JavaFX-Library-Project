@@ -128,6 +128,8 @@ public class ItemController implements DataChangeListener {
       }
       view.totalAllLable.setText(String.format("Total Late For All: $%.2f", total));
 
+    } catch (NumberFormatException ex) {
+      showError("Days late must be a whole number.");
     } catch (InvalidItemException e) {
       showError(e.getMessage());
     }
