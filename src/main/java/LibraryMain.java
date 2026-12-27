@@ -1,9 +1,11 @@
 import controllers.ItemController;
+import controllers.MemberController;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.control.TabPane;
 import javafx.stage.Stage;
 import views.ItemTab;
+import views.MemberTab;
 
 /**
  * Main library file to run the app
@@ -11,17 +13,22 @@ import views.ItemTab;
  * @author Iliya Ahmadi Poorzadeh
  */
 public class LibraryMain extends Application {
-  @Override
-  public void start(Stage stage) {
-    ItemTab tab = new ItemTab();
-    new ItemController(tab);
+    @Override
+    public void start(Stage stage) {
+        ItemTab itemTab = new ItemTab();
+        new ItemController(itemTab);
 
-    stage.setScene(new Scene(new TabPane(tab), 820, 480));
-    stage.setTitle("Library System");
-    stage.show();
-  }
+        MemberTab memberTab = new MemberTab();
+        MemberController memberController = new MemberController(memberTab);
 
-  public static void main(String[] args) {
-    launch(args);
-  }
+        stage.setOnCloseRequest(e -> memberController.saveQuietly());
+
+        stage.setScene(new Scene(new TabPane(itemTab, memberTab), 860, 500));
+        stage.setTitle("Library System");
+        stage.show();
+    }
+
+    public static void main(String[] args) {
+        launch(args);
+    }
 }
