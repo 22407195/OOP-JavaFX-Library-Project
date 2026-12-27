@@ -7,7 +7,7 @@ JavaFX desktop application for managing library operations without a database (p
 | Member | Student ID | Name | Module | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | Member 1 | 22407195 | Iliya Ahmadi Poorzadeh | Module 1: Catalog Items (`LibraryItem`, `Book`, `Magazine`) | Implemented |
-| Member 2 | *(Enter Student ID)* | Najmeh Alsadat Hashemizadeh Haghighi | Module 2: Patrons / Members (`LibraryMember`, `StudentMember`, `FacultyMember`) | Implemented |
+| Member 2 | 22405965 | Najmeh Alsadat Hashemizadeh Haghighi | Module 2: Patrons / Members (`LibraryMember`, `StudentMember`, `FacultyMember`) | Implemented |
 | Member 3 | *(Enter Student ID)* | *(Enter Name)* | Module 3: Employees / Staff (`Staff`) | Pending |
 | Member 4 | *(Enter Student ID)* | *(Enter Name)* | Module 4: E-Resources (`DigitalResource`) | Pending |
 | Member 5 | *(Enter Student ID)* | Yasin Hadavand | Module 5: Study Space Bookings (`RoomBooking`) | In Progress |
