@@ -11,6 +11,7 @@ public class DataStore {
 
     private final List<LibraryItem> items = new ArrayList<>();
     private final List<LibraryMember> members = new ArrayList<>();
+    private final List<DigitalResource> resources = new ArrayList<>();
     private final List<DataChangeListener> listeners = new ArrayList<>();
 
     private DataStore() {}
@@ -101,6 +102,41 @@ public class DataStore {
         }
         members.clear();
         members.addAll(validated);
+        notifyListeners();
+    }
+
+    public List<DigitalResource> getResources() {
+        return resources;
+    }
+
+    public void addResource(DigitalResource resource) throws InvalidResourceException {
+        for (DigitalResource existing : resources) {
+            if (existing.getResourceId().equalsIgnoreCase(resource.getResourceId())) {
+                throw new InvalidResourceException("Duplicate Resource ID: " + resource.getResourceId());
+            }
+        }
+        resources.add(resource);
+        notifyListeners();
+    }
+
+    public void removeResource(DigitalResource resource) {
+        if (resources.remove(resource)) {
+            notifyListeners();
+        }
+    }
+
+    public void setResources(List<DigitalResource> newResources) throws InvalidResourceException {
+        List<DigitalResource> validated = new ArrayList<>();
+        for (DigitalResource resource : newResources) {
+            for (DigitalResource existing : validated) {
+                if (existing.getResourceId().equalsIgnoreCase(resource.getResourceId())) {
+                    throw new InvalidResourceException("Duplicate Resource ID: " + resource.getResourceId());
+                }
+            }
+            validated.add(resource);
+        }
+        resources.clear();
+        resources.addAll(validated);
         notifyListeners();
     }
 }
