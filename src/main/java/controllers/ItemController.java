@@ -8,8 +8,6 @@ import models.*;
 import views.ItemTab;
 
 /**
- * controller of the ItemTab
- *
  * @author Iliya Ahmadi Poorzadeh
  */
 public class ItemController implements DataChangeListener {
@@ -26,7 +24,7 @@ public class ItemController implements DataChangeListener {
     view.addBtn.setOnAction(e -> addItem());
     view.deleteBtn.setOnAction(e -> deleteItem());
     view.feeBtn.setOnAction(e -> calcTotalFees());
-    view.saveBtn.setOnAction(e -> saveCsv());
+    view.saveBtn.setOnAction(e -> saveCsv(true));
     view.loadBtn.setOnAction(e -> loadCsv(true));
     view.totalLateFeeBtn.setOnAction(e -> calcAllTotalFees());
 
@@ -37,6 +35,7 @@ public class ItemController implements DataChangeListener {
   @Override
   public void onDataChanged() {
     view.listView.getItems().setAll(store.getItems());
+    updateTotalLateFeesQuietly();
   }
 
   private void updateFields() {
@@ -87,6 +86,8 @@ public class ItemController implements DataChangeListener {
       }
 
       store.addItem(item);
+      saveCsv(false);
+      clearForm();
     } catch (NumberFormatException ex) {
       showError("Please enter valid numbers.");
     } catch (InvalidItemException ex) {
@@ -94,11 +95,27 @@ public class ItemController implements DataChangeListener {
     }
   }
 
+  private void clearForm() {
+    view.idField.clear();
+    view.titleField.clear();
+    view.valueField.clear();
+    view.yearField.clear();
+    view.authorField.clear();
+    view.isbnField.clear();
+    view.pagesField.clear();
+    view.issueField.clear();
+    view.monthField.clear();
+    view.archivedBox.setSelected(false);
+  }
+
   private void deleteItem() {
     LibraryItem selected = view.listView.getSelectionModel().getSelectedItem();
-    if (selected != null) {
-      store.removeItem(selected);
+    if (selected == null) {
+      showError("Please select an item to delete.");
+      return;
     }
+    store.removeItem(selected);
+    saveCsv(false);
   }
 
   private void calcTotalFees() {
@@ -135,7 +152,23 @@ public class ItemController implements DataChangeListener {
     }
   }
 
-  private void saveCsv() {
+  private void updateTotalLateFeesQuietly() {
+    try {
+      int days = Integer.parseInt(view.daysLateField.getText().trim());
+      double total = 0.0;
+      for (LibraryItem item : store.getItems()) {
+        total += item.calculateLateFee(days);
+      }
+      view.totalAllLable.setText(String.format("Total Late For All: $%.2f", total));
+    } catch (NumberFormatException | InvalidItemException ignored) {
+    }
+  }
+
+  public void saveQuietly() {
+    saveCsv(false);
+  }
+
+  private void saveCsv(boolean showPopup) {
     File f = new File(FILE);
     File parent = f.getParentFile();
     if (parent != null && !parent.exists()) {
@@ -146,7 +179,9 @@ public class ItemController implements DataChangeListener {
       for (LibraryItem item : store.getItems()) {
         out.println(item.toCsvRow());
       }
-      showInfo("Saved " + store.getItems().size() + " item(s) to:\n" + f.getAbsolutePath());
+      if (showPopup) {
+        showInfo("Saved " + store.getItems().size() + " item(s) to:\n" + f.getAbsolutePath());
+      }
     } catch (IOException ex) {
       showError("Save failed: " + ex.getMessage());
     }

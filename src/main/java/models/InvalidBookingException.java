@@ -1,9 +1,6 @@
 package models;
 
 /**
- * custom Exception for invalid booking data
- * 
- * 
  * @author Yasin Hadavand
  */
 

@@ -7,8 +7,6 @@ import javafx.scene.layout.VBox;
 import models.LibraryItem;
 
 /**
- * JavaFX Tab for LibraryItems
- *
  * @author Iliya Ahmadi Poorzadeh
  */
 public class ItemTab extends Tab {

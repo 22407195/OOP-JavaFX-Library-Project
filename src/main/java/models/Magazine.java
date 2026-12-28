@@ -3,8 +3,6 @@ package models;
 import java.util.Locale;
 
 /**
- * Magazine child class of LibraryItem abstract class
- *
  * @author Iliya Ahmadi Poorzadeh
  */
 public class Magazine extends LibraryItem {

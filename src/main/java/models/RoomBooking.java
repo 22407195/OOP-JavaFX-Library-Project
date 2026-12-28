@@ -3,9 +3,7 @@ package models;
 import java.time.LocalDate;
 
 /**
- * RoomBooking -> study room reservation 
  * @author Yasin Hadavand
- * 
  */
 public abstract class RoomBooking implements Exportable{
         private String bookingId;

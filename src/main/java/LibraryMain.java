@@ -8,20 +8,21 @@ import views.ItemTab;
 import views.MemberTab;
 
 /**
- * Main library file to run the app
- *
  * @author Iliya Ahmadi Poorzadeh
  */
 public class LibraryMain extends Application {
     @Override
     public void start(Stage stage) {
         ItemTab itemTab = new ItemTab();
-        new ItemController(itemTab);
+        ItemController itemController = new ItemController(itemTab);
 
         MemberTab memberTab = new MemberTab();
         MemberController memberController = new MemberController(memberTab);
 
-        stage.setOnCloseRequest(e -> memberController.saveQuietly());
+        stage.setOnCloseRequest(e -> {
+            itemController.saveQuietly();
+            memberController.saveQuietly();
+        });
 
         stage.setScene(new Scene(new TabPane(itemTab, memberTab), 860, 500));
         stage.setTitle("Library System");

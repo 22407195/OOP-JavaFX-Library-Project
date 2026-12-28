@@ -1,8 +1,6 @@
 package models;
 
 /**
- * Factory class for constructing concrete LibraryItem subclasses from CSV rows.
- *
  * @author Iliya Ahmadi Poorzadeh
  */
 public final class LibraryItemFactory {

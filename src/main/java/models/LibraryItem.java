@@ -3,8 +3,6 @@ package models;
 import java.time.Year;
 
 /**
- * Abstract base class for all physical catalog items in the library.
- *
  * @author Iliya Ahmadi Poorzadeh
  */
 public abstract class LibraryItem implements Exportable {
