@@ -10,6 +10,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import javafx.scene.control.Alert;
+import models.DataChangeListener;
+import models.DataStore;
 import models.InvalidStaffException;
 import models.Librarian;
 import models.LibraryAssistant;
@@ -18,33 +20,33 @@ import models.StaffFactory;
 import views.StaffTab;
 
 /**
- * Controller for the StaffTab.
- *
  * @author Parsa Roustaei
  */
-public class StaffController {
+public class StaffController implements DataChangeListener {
 
     private static final String FILE = "data/staff.csv";
     private final StaffTab view;
-    private final List<Staff> staffList = new ArrayList<>();
+    private final DataStore store = DataStore.getInstance();
 
     public StaffController(StaffTab view) {
         this.view = view;
+        store.addListener(this);
 
         view.typeBox.setOnAction(e -> updateFields());
         view.addBtn.setOnAction(e -> addStaff());
         view.deleteBtn.setOnAction(e -> deleteStaff());
         view.calcSelectedBtn.setOnAction(e -> calcSelectedSalary());
         view.calcTotalBtn.setOnAction(e -> calcTotalSalaries());
-        view.saveBtn.setOnAction(e -> saveCsv());
+        view.saveBtn.setOnAction(e -> saveCsv(true));
         view.loadBtn.setOnAction(e -> loadCsv(true));
 
         updateFields();
         loadCsv(false);
     }
 
-    private void refreshList() {
-        view.listView.getItems().setAll(staffList);
+    @Override
+    public void onDataChanged() {
+        view.listView.getItems().setAll(store.getStaff());
         calcTotalSalaries();
     }
 
@@ -88,19 +90,24 @@ public class StaffController {
                 staff = new LibraryAssistant(id, name, baseRate, shift, hours, weekendShifts);
             }
 
-            for (Staff existing : staffList) {
-                if (existing.getStaffId().equalsIgnoreCase(staff.getStaffId())) {
-                    throw new InvalidStaffException("Duplicate Staff ID: " + staff.getStaffId());
-                }
-            }
-
-            staffList.add(staff);
-            refreshList();
+            store.addStaff(staff);
+            saveCsv(false);
+            clearForm();
         } catch (NumberFormatException ex) {
             showError("Please enter valid numbers.");
         } catch (InvalidStaffException ex) {
             showError(ex.getMessage());
         }
+    }
+
+    private void clearForm() {
+        view.idField.clear();
+        view.nameField.clear();
+        view.baseRateField.clear();
+        view.certAllowanceField.clear();
+        view.sectionsField.clear();
+        view.hoursWorkedField.clear();
+        view.weekendShiftsField.clear();
     }
 
     private void deleteStaff() {
@@ -109,9 +116,9 @@ public class StaffController {
             showError("Please select a staff member to delete.");
             return;
         }
-        staffList.remove(selected);
+        store.removeStaff(selected);
         view.selectedSalaryLabel.setText("Selected: $0.00");
-        refreshList();
+        saveCsv(false);
     }
 
     private void calcSelectedSalary() {
@@ -127,13 +134,17 @@ public class StaffController {
 
     private void calcTotalSalaries() {
         double total = 0.0;
-        for (Staff staff : staffList) {
+        for (Staff staff : store.getStaff()) {
             total += staff.calculateMonthlySalary();
         }
         view.totalSalaryLabel.setText(String.format(Locale.US, "Total Salaries: $%.2f", total));
     }
 
-    private void saveCsv() {
+    public void saveQuietly() {
+        saveCsv(false);
+    }
+
+    private void saveCsv(boolean showPopup) {
         File f = new File(FILE);
         File parent = f.getParentFile();
         if (parent != null && !parent.exists()) {
@@ -141,10 +152,16 @@ public class StaffController {
         }
 
         try (PrintWriter out = new PrintWriter(new FileWriter(f))) {
-            for (Staff staff : staffList) {
+            for (Staff staff : store.getStaff()) {
                 out.println(staff.toCsvRow());
             }
-            showInfo("Saved " + staffList.size() + " staff record(s) to:\n" + f.getAbsolutePath());
+            if (showPopup) {
+                showInfo(
+                        "Saved "
+                                + store.getStaff().size()
+                                + " staff record(s) to:\n"
+                                + f.getAbsolutePath());
+            }
         } catch (IOException ex) {
             showError("Save failed: " + ex.getMessage());
         }
@@ -164,19 +181,10 @@ public class StaffController {
             String line;
             while ((line = in.readLine()) != null) {
                 if (!line.trim().isEmpty()) {
-                    Staff staff = StaffFactory.fromCsvRow(line);
-                    for (Staff existing : loaded) {
-                        if (existing.getStaffId().equalsIgnoreCase(staff.getStaffId())) {
-                            throw new InvalidStaffException(
-                                    "Duplicate Staff ID in file: " + staff.getStaffId());
-                        }
-                    }
-                    loaded.add(staff);
+                    loaded.add(StaffFactory.fromCsvRow(line));
                 }
             }
-            staffList.clear();
-            staffList.addAll(loaded);
-            refreshList();
+            store.setStaff(loaded);
         } catch (IOException | InvalidStaffException ex) {
             showError("Load failed: " + ex.getMessage());
         }

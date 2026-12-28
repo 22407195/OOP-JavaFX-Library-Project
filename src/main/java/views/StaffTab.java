@@ -12,8 +12,6 @@ import javafx.scene.layout.VBox;
 import models.Staff;
 
 /**
- * JavaFX Tab for Staff members.
- *
  * @author Parsa Roustaei
  */
 public class StaffTab extends Tab {

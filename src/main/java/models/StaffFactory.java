@@ -1,8 +1,6 @@
 package models;
 
 /**
- * Factory class for constructing concrete Staff subclasses from CSV rows.
- *
  * @author Parsa Roustaei
  */
 public final class StaffFactory {

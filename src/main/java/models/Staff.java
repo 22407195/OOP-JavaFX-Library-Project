@@ -3,8 +3,6 @@ package models;
 import java.util.Locale;
 
 /**
- * Abstract base class for all staff members in the library.
- *
  * @author Parsa Roustaei
  */
 public abstract class Staff implements Exportable {

@@ -11,6 +11,7 @@ public class DataStore {
 
     private final List<LibraryItem> items = new ArrayList<>();
     private final List<LibraryMember> members = new ArrayList<>();
+    private final List<Staff> staff = new ArrayList<>();
     private final List<DigitalResource> resources = new ArrayList<>();
     private final List<DataChangeListener> listeners = new ArrayList<>();
 
@@ -102,6 +103,42 @@ public class DataStore {
         }
         members.clear();
         members.addAll(validated);
+        notifyListeners();
+    }
+
+    public List<Staff> getStaff() {
+        return staff;
+    }
+
+    public void addStaff(Staff member) throws InvalidStaffException {
+        for (Staff existing : staff) {
+            if (existing.getStaffId().equalsIgnoreCase(member.getStaffId())) {
+                throw new InvalidStaffException("Duplicate Staff ID: " + member.getStaffId());
+            }
+        }
+        staff.add(member);
+        notifyListeners();
+    }
+
+    public void removeStaff(Staff member) {
+        if (staff.remove(member)) {
+            notifyListeners();
+        }
+    }
+
+    public void setStaff(List<Staff> newStaff) throws InvalidStaffException {
+        List<Staff> validated = new ArrayList<>();
+        for (Staff member : newStaff) {
+            for (Staff existing : validated) {
+                if (existing.getStaffId().equalsIgnoreCase(member.getStaffId())) {
+                    throw new InvalidStaffException(
+                            "Duplicate Staff ID: " + member.getStaffId());
+                }
+            }
+            validated.add(member);
+        }
+        staff.clear();
+        staff.addAll(validated);
         notifyListeners();
     }
 

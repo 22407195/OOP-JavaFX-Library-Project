@@ -3,8 +3,6 @@ package models;
 import java.util.Locale;
 
 /**
- * LibraryAssistant child class of Staff abstract class.
- *
  * @author Parsa Roustaei
  */
 public class LibraryAssistant extends Staff {
