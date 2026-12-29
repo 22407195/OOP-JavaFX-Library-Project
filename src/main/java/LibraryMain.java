@@ -10,9 +10,18 @@ import views.DigitalResourceTab;
 import views.ItemTab;
 import views.MemberTab;
 import views.StaffTab;
+import controllers.BookingController;
+import views.BookingTab;
 
 /**
+ * Main application for the Library System.
+ *
  * @author Iliya Ahmadi Poorzadeh
+ * @author Yasin Hadavand
+ * @author Sepeher Eydi Dalir
+ * @author Najmeh Alsadat Hashemizadeh Haghighi
+ * @author Parsa Roustaei
+ * 
  */
 public class LibraryMain extends Application {
     @Override
@@ -30,15 +39,20 @@ public class LibraryMain extends Application {
         DigitalResourceController digitalResourceController =
                 new DigitalResourceController(digitalResourceTab);
 
+
+        BookingTab bookingTab = new BookingTab();
+        BookingController bookingController = new BookingController(bookingTab);
+
         stage.setOnCloseRequest(e -> {
             itemController.saveQuietly();
             memberController.saveQuietly();
             staffController.saveQuietly();
             digitalResourceController.saveQuietly();
+            bookingController.saveQuietly();
         });
 
         stage.setScene(
-                new Scene(new TabPane(itemTab, memberTab, staffTab, digitalResourceTab), 860, 500));
+                new Scene(new TabPane(itemTab, memberTab, staffTab, digitalResourceTab, bookingTab), 860, 500));
         stage.setTitle("Library System");
         stage.show();
     }

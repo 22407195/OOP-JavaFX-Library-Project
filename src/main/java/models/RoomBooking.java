@@ -3,82 +3,103 @@ package models;
 import java.time.LocalDate;
 
 /**
+ * RoomBooking - Study room reservation.
+ *
  * @author Yasin Hadavand
  */
-public abstract class RoomBooking implements Exportable{
-        private String bookingId;
-        private String memberId;
-        private LocalDate date;
-        private int hours;
-        private double baseHourlyRate;
+public abstract class RoomBooking implements Exportable, Chargeable {
 
+    private String bookingId;
+    private String memberId;
+    private LocalDate date;
+    private int hours;
+    private double baseHourlyRate;
 
+    public RoomBooking(String bookingId, String memberId,
+            LocalDate date, int hours, double baseHourlyRate)
+            throws InvalidBookingException {
 
-
-public RoomBooking(String bookingId, String memberId,LocalDate date, int hours, 
-                    double baseHourlyRate) throws InvalidBookingException{
-        setBookingId(bookingId); 
+        setBookingId(bookingId);
         setMemberId(memberId);
         setDate(date);
         setHours(hours);
         setBaseHourlyRate(baseHourlyRate);
-        
-    
-}
-    public String getBookingId(){
+    }
 
+    public String getBookingId() {
         return bookingId;
     }
-    public void setBookingId(String bookingId)throws InvalidBookingException{
-                        if(bookingId==null || bookingId.isBlank()){
-                            throw new InvalidBookingException("invalid booking ID");
 
-                        }
-                        this.bookingId = bookingId;
+    public void setBookingId(String bookingId)
+            throws InvalidBookingException {
+
+        if (bookingId == null || bookingId.isBlank()) {
+            throw new InvalidBookingException("Invalid booking ID");
+        }
+
+        this.bookingId = bookingId;
     }
 
-
-    public String getMemberId(){
-          return memberId;
-    }
-    public void setMemberId(String memberId) throws InvalidBookingException{
-                if(memberId==null || memberId.isBlank()){
-                    throw new InvalidBookingException("invalid member id");
-                }
-                this.memberId = memberId;
+    public String getMemberId() {
+        return memberId;
     }
 
-    public LocalDate getDate(){
+    public void setMemberId(String memberId)
+            throws InvalidBookingException {
+
+        if (memberId == null || memberId.isBlank()) {
+            throw new InvalidBookingException("Invalid member ID");
+        }
+
+        this.memberId = memberId;
+    }
+
+    public LocalDate getDate() {
         return date;
     }
-    public void setDate(LocalDate date)throws InvalidBookingException{
-            if(date==null){
-                throw new InvalidBookingException("invalid booking  date"); 
-            }
-            this.date = date;
+
+    public void setDate(LocalDate date)
+            throws InvalidBookingException {
+
+        if (date == null) {
+            throw new InvalidBookingException("Invalid booking date");
+        }
+
+        this.date = date;
     }
 
-
-    public int getHours(){
+    public int getHours() {
         return hours;
     }
-    public void setHours(int hours)throws InvalidBookingException{
-        if(hours <= 0){
-            throw new InvalidBookingException("invalid hours ");
+
+    public void setHours(int hours)
+            throws InvalidBookingException {
+
+        if (hours <= 0) {
+            throw new InvalidBookingException("Invalid hours");
         }
+
         this.hours = hours;
     }
 
-
-    public double getBaseHourlyRate(){
+    public double getBaseHourlyRate() {
         return baseHourlyRate;
     }
-    public void setBaseHourlyRate(double baseHourlyRate)throws InvalidBookingException{
-        if(baseHourlyRate<=0 || !Double.isFinite(baseHourlyRate)){
-            throw new InvalidBookingException("invalid hourly rate");
+
+    public void setBaseHourlyRate(double baseHourlyRate)
+            throws InvalidBookingException {
+
+        if (baseHourlyRate <= 0 || !Double.isFinite(baseHourlyRate)) {
+            throw new InvalidBookingException("Invalid hourly rate");
         }
-        this.baseHourlyRate=baseHourlyRate;
+
+        this.baseHourlyRate = baseHourlyRate;
     }
 
-public abstract double calculateBookingFee();
+    public abstract double calculateBookingFee();
+
+    @Override
+    public double getChargeAmount() {
+        return calculateBookingFee();
+    }
 }

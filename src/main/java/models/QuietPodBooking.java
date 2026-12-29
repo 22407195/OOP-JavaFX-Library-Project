@@ -3,7 +3,11 @@ package models;
 import java.time.LocalDate;
 
 /**
- * @author Yasin Hadavand
+ * individual study space booking 
+ * 
+ * 
+ * @author Yasin Hadavand 
+ * 
  */
 
 public class QuietPodBooking extends RoomBooking{

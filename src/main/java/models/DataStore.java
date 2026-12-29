@@ -14,6 +14,7 @@ public class DataStore {
     private final List<Staff> staff = new ArrayList<>();
     private final List<DigitalResource> resources = new ArrayList<>();
     private final List<DataChangeListener> listeners = new ArrayList<>();
+    private final List<RoomBooking> bookings = new ArrayList<>();
 
     private DataStore() {}
 
@@ -176,4 +177,56 @@ public class DataStore {
         resources.addAll(validated);
         notifyListeners();
     }
+
+
+    public List<RoomBooking> getBookings() {
+    return bookings;
+}
+
+public void addBooking(RoomBooking booking)
+        throws InvalidBookingException {
+
+    for (RoomBooking existing : bookings) {
+
+        if (existing.getBookingId().equalsIgnoreCase(
+                booking.getBookingId())) {
+
+            throw new InvalidBookingException("Duplicate booking ID");
+        }
+    }
+
+    bookings.add(booking);
+    notifyListeners();
+}
+
+public void removeBooking(RoomBooking booking) {
+
+    if (bookings.remove(booking)) {
+        notifyListeners();
+    }
+}
+
+public void setBookings(List<RoomBooking> newBookings)
+        throws InvalidBookingException {
+
+    List<RoomBooking> validated = new ArrayList<>();
+
+    for (RoomBooking booking : newBookings) {
+
+        for (RoomBooking existing : validated) {
+
+            if (existing.getBookingId().equalsIgnoreCase(
+                    booking.getBookingId())) {
+
+                throw new InvalidBookingException("Duplicate booking ID");
+            }
+        }
+
+        validated.add(booking);
+    }
+
+    bookings.clear();
+    bookings.addAll(validated);
+    notifyListeners();
+}
 }
