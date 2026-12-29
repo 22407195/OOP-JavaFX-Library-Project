@@ -1,168 +1,200 @@
 package controllers;
 
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
+import java.io.PrintWriter;
 import java.time.LocalDate;
-import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
-
+import java.util.Locale;
 import javafx.scene.control.Alert;
-import models.*;
+import models.DataChangeListener;
+import models.DataStore;
+import models.GroupRoomBooking;
+import models.InvalidBookingException;
+import models.QuietPodBooking;
+import models.RoomBooking;
+import models.RoomBookingFactory;
 import views.BookingTab;
 
 /**
- * Manages study room reservations and file storage.
- *
  * @author Yasin Hadavand
  */
 public class BookingController implements DataChangeListener {
 
-    private final DataStore store = DataStore.getInstance();
+    private static final String FILE = "data/bookings.csv";
     private final BookingTab view;
-
-    private final Path bookingFile = Path.of("data/bookings.csv");
-    private boolean storageReady = true;
+    private final DataStore store = DataStore.getInstance();
 
     public BookingController(BookingTab view) {
-
         this.view = view;
-
-        view.attachController(this);
         store.addListener(this);
 
-        restoreBookings();
-        onDataChanged();
-    }
+        view.typeBox.setOnAction(e -> updateFields());
+        view.addBtn.setOnAction(e -> addBooking());
+        view.deleteBtn.setOnAction(e -> deleteBooking());
+        view.saveBtn.setOnAction(e -> saveCsv(true));
+        view.loadBtn.setOnAction(e -> loadCsv(true));
+        view.calcSelectedBtn.setOnAction(e -> calcSelectedFee());
 
-    public void registerBooking(RoomBooking booking)
-            throws InvalidBookingException {
-
-        if (!storageReady) {
-            throw new InvalidBookingException("Booking storage is unavailable");
-        }
-
-        store.addBooking(booking);
-        saveQuietly();
-    }
-
-    public void cancelBooking(RoomBooking booking) {
-
-        if (!storageReady) {
-            showError("Booking storage is unavailable");
-            return;
-        }
-
-        store.removeBooking(booking);
-        saveQuietly();
+        updateFields();
+        loadCsv(false);
     }
 
     @Override
     public void onDataChanged() {
+        view.listView.getItems().setAll(store.getBookings());
+        updateTotalFees();
+    }
 
-        view.refreshBookings(store.getBookings());
+    private void updateFields() {
+        String type = view.typeBox.getValue();
+        boolean isPod = "POD".equals(type);
+        boolean isGroup = "GROUP".equals(type);
+
+        view.podBox.setVisible(isPod);
+        view.podBox.setManaged(isPod);
+        view.groupBox.setVisible(isGroup);
+        view.groupBox.setManaged(isGroup);
+    }
+
+    private void addBooking() {
+        String type = view.typeBox.getValue();
+        if (type == null) {
+            showError("Please select POD or GROUP first.");
+            return;
+        }
+
+        try {
+            String bookingId = view.bookingIdField.getText();
+            String memberId = view.memberIdField.getText();
+            LocalDate date = view.datePicker.getValue();
+            int hours = Integer.parseInt(view.hoursField.getText().trim());
+            double rate = Double.parseDouble(view.rateField.getText().trim());
+
+            RoomBooking booking;
+            if ("POD".equals(type)) {
+                boolean needsMonitor = view.monitorBox.isSelected();
+                booking = new QuietPodBooking(bookingId, memberId, date, hours, rate, needsMonitor);
+            } else {
+                int attendees = Integer.parseInt(view.attendeesField.getText().trim());
+                boolean needsProjector = view.projectorBox.isSelected();
+                booking =
+                        new GroupRoomBooking(
+                                bookingId, memberId, date, hours, rate, attendees, needsProjector);
+            }
+
+            store.addBooking(booking);
+            saveCsv(false);
+            clearForm();
+        } catch (NumberFormatException ex) {
+            showError("Please enter valid numbers for Hours, Hourly Rate, and Attendees.");
+        } catch (InvalidBookingException ex) {
+            showError(ex.getMessage());
+        }
+    }
+
+    private void clearForm() {
+        view.bookingIdField.clear();
+        view.memberIdField.clear();
+        view.datePicker.setValue(LocalDate.now());
+        view.hoursField.clear();
+        view.rateField.clear();
+        view.monitorBox.setSelected(false);
+        view.attendeesField.clear();
+        view.projectorBox.setSelected(false);
+    }
+
+    private void deleteBooking() {
+        RoomBooking selected = view.listView.getSelectionModel().getSelectedItem();
+        if (selected == null) {
+            showError("Please select a booking to delete.");
+            return;
+        }
+        store.removeBooking(selected);
+        view.selectedFeeLabel.setText("Selected: $0.00");
+        saveCsv(false);
+    }
+
+    private void calcSelectedFee() {
+        RoomBooking selected = view.listView.getSelectionModel().getSelectedItem();
+        if (selected == null) {
+            showError("Please select a booking from the list first.");
+            return;
+        }
+        double fee = selected.calculateBookingFee();
+        view.selectedFeeLabel.setText(
+                String.format(Locale.US, "Selected (%s): $%.2f", selected.getBookingId(), fee));
+    }
+
+    private void updateTotalFees() {
+        double total = 0.0;
+        for (RoomBooking booking : store.getBookings()) {
+            total += booking.calculateBookingFee();
+        }
+        view.totalFeeLabel.setText(String.format(Locale.US, "Total Fees: $%.2f", total));
     }
 
     public void saveQuietly() {
+        saveCsv(false);
+    }
 
-        if (!storageReady) {
-            return;
+    private void saveCsv(boolean showPopup) {
+        File f = new File(FILE);
+        File parent = f.getParentFile();
+        if (parent != null && !parent.exists()) {
+            parent.mkdirs();
         }
 
-        try {
-
-            Files.createDirectories(bookingFile.getParent());
-
-            List<String> rows = new ArrayList<>();
-
+        try (PrintWriter out = new PrintWriter(new FileWriter(f))) {
             for (RoomBooking booking : store.getBookings()) {
-                rows.add(booking.toCsvRow());
+                out.println(booking.toCsvRow());
             }
-
-            Files.write(bookingFile, rows);
-
-        } catch (IOException e) {
-
-            showError("Cannot save bookings: " + e.getMessage());
+            if (showPopup) {
+                showInfo(
+                        "Saved "
+                                + store.getBookings().size()
+                                + " booking(s) to:\n"
+                                + f.getAbsolutePath());
+            }
+        } catch (IOException ex) {
+            showError("Save failed: " + ex.getMessage());
         }
     }
 
-    public void restoreBookings() {
-
-        if (!Files.exists(bookingFile)) {
+    private void loadCsv(boolean showMissingAlert) {
+        File f = new File(FILE);
+        if (!f.exists()) {
+            if (showMissingAlert) {
+                showError("File not found at:\n" + f.getAbsolutePath());
+            }
             return;
         }
 
-        try {
-
-            List<RoomBooking> restored = new ArrayList<>();
-
-            for (String line : Files.readAllLines(bookingFile)) {
-
-                if (!line.isBlank()) {
-                    restored.add(parseBooking(line));
+        List<RoomBooking> loaded = new ArrayList<>();
+        try (BufferedReader in = new BufferedReader(new FileReader(f))) {
+            String line;
+            while ((line = in.readLine()) != null) {
+                if (!line.trim().isEmpty()) {
+                    loaded.add(RoomBookingFactory.fromCsvRow(line));
                 }
             }
-
-            store.setBookings(restored);
-            storageReady = true;
-
-        } catch (IOException | InvalidBookingException
-                | IllegalArgumentException | DateTimeParseException e) {
-
-            storageReady = false;
-            showError("Cannot load bookings: " + e.getMessage());
+            store.setBookings(loaded);
+        } catch (IOException | InvalidBookingException ex) {
+            showError("Load failed: " + ex.getMessage());
         }
     }
 
-    private RoomBooking parseBooking(String line)
-            throws InvalidBookingException {
-
-        String[] parts = line.split(";", -1);
-
-        if (parts[0].equals("POD") && parts.length == 7) {
-
-            return new QuietPodBooking(
-                    parts[1],
-                    parts[2],
-                    LocalDate.parse(parts[3]),
-                    Integer.parseInt(parts[4]),
-                    Double.parseDouble(parts[5]),
-                    readBoolean(parts[6]));
-        }
-
-        if (parts[0].equals("GROUP") && parts.length == 8) {
-
-            return new GroupRoomBooking(
-                    parts[1],
-                    parts[2],
-                    LocalDate.parse(parts[3]),
-                    Integer.parseInt(parts[4]),
-                    Double.parseDouble(parts[5]),
-                    Integer.parseInt(parts[6]),
-                    readBoolean(parts[7]));
-        }
-
-        throw new InvalidBookingException("Invalid booking CSV row");
+    private void showError(String msg) {
+        Alert alert = new Alert(Alert.AlertType.ERROR, msg);
+        alert.showAndWait();
     }
 
-    private boolean readBoolean(String value)
-            throws InvalidBookingException {
-
-        if (!value.equalsIgnoreCase("true")
-                && !value.equalsIgnoreCase("false")) {
-
-            throw new InvalidBookingException("Invalid boolean value");
-        }
-
-        return Boolean.parseBoolean(value);
-    }
-
-    private void showError(String message) {
-
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setContentText(message);
+    private void showInfo(String msg) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION, msg);
         alert.showAndWait();
     }
 }

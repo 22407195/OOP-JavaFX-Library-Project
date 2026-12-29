@@ -115,6 +115,7 @@ public class ItemController implements DataChangeListener {
       return;
     }
     store.removeItem(selected);
+    view.totalLabel.setText("Total: $0.00");
     saveCsv(false);
   }
 
@@ -143,7 +144,7 @@ public class ItemController implements DataChangeListener {
       for (LibraryItem item : store.getItems()) {
         total += item.calculateLateFee(days);
       }
-      view.totalAllLable.setText(String.format("Total Late For All: $%.2f", total));
+      view.totalAllLabel.setText(String.format("Total Late Fees: $%.2f", total));
 
     } catch (NumberFormatException ex) {
       showError("Days late must be a whole number.");
@@ -159,7 +160,7 @@ public class ItemController implements DataChangeListener {
       for (LibraryItem item : store.getItems()) {
         total += item.calculateLateFee(days);
       }
-      view.totalAllLable.setText(String.format("Total Late For All: $%.2f", total));
+      view.totalAllLabel.setText(String.format("Total Late Fees: $%.2f", total));
     } catch (NumberFormatException | InvalidItemException ignored) {
     }
   }

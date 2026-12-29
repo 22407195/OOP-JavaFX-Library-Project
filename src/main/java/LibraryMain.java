@@ -14,14 +14,11 @@ import controllers.BookingController;
 import views.BookingTab;
 
 /**
- * Main application for the Library System.
- *
  * @author Iliya Ahmadi Poorzadeh
  * @author Yasin Hadavand
  * @author Sepeher Eydi Dalir
  * @author Najmeh Alsadat Hashemizadeh Haghighi
  * @author Parsa Roustaei
- * 
  */
 public class LibraryMain extends Application {
     @Override

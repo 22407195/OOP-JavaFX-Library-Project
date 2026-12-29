@@ -114,6 +114,7 @@ public class MemberController implements DataChangeListener {
             return;
         }
         store.removeMember(selected);
+        view.selectedFeeLabel.setText("Selected: $0.00");
         saveCsv(false);
     }
 

@@ -129,6 +129,7 @@ public class DigitalResourceController implements DataChangeListener {
             return;
         }
         store.removeResource(selected);
+        view.selectedCostLabel.setText("Selected: $0.00");
         saveCsv(false);
     }
 
