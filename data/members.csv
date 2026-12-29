@@ -1,0 +1,5 @@
+STUDENT;M001;Ali Demir;ali.demir@student.ciu.edu.tr;2024;120.00;18;true
+STUDENT;M002;Sara Kaya;sara.kaya@student.ciu.edu.tr;2025;120.00;12;false
+STUDENT;M003;Omar Hassan;omar.hassan@student.ciu.edu.tr;2026;120.00;9;false
+FACULTY;M004;Dr. Selin Yilmaz;syilmaz@ciu.edu.tr;2018;150.00;Computer Engineering;true
+FACULTY;M005;Dr. Murat Arslan;marslan@ciu.edu.tr;2023;150.00;Research;false

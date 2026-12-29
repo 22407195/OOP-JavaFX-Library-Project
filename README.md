@@ -1,5 +1,67 @@
-# OOP-JavaFX-Library-Project
-this repo is for our team project for Java OOP course we have , we will design a library system with 5 modules  and gui using javafx but for this project no DB will be used as its prohibited by the prof
+# Library Management System — CMPE313 / ISYE313 Term Project
 
-command to run it after pulling the code:
+JavaFX desktop application for managing library operations without a database (pure Java + JavaFX, CSV file persistence).
+
+## Team Members & Modules
+
+| Member | Student ID | Name | Module | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| Member 1 | 22407195 | Iliya Ahmadi Poorzadeh | Module 1: Catalog Items (`LibraryItem`, `Book`, `Magazine`) | Implemented |
+| Member 2 | 22405965 | Najmeh Alsadat Hashemizadeh Haghighi | Module 2: Patrons / Members (`LibraryMember`, `StudentMember`, `FacultyMember`) | Implemented |
+| Member 3 | 22401842| Parsa Roustaei | Module 3: Employees / Staff (`Staff`, `Librarian`, `LibraryAssistant`) | Implemented |
+| Member 4 | 22407201 | Sepeher Eydi Dalir | Module 4: E-Resources (`DigitalResource`, `EBookLicense`, `DatabaseSubscription`) | Implemented |
+| Member 5 | *(Enter Student ID)* | Yasin Hadavand | Module 5: Study Space Bookings (`RoomBooking`, `QuietPodBooking`) | In Progress |
+
+---
+
+## Implemented Modules Overview
+
+### Module 1: Catalog Items
+- `models/LibraryItem.java` *(abstract, implements `Exportable`)*, `models/Book.java`, `models/Magazine.java`
+- `models/InvalidItemException.java`, `models/LibraryItemFactory.java`
+- `views/ItemTab.java`, `controllers/ItemController.java`, `data/items.csv`
+
+### Module 2: Patrons / Members
+- `models/LibraryMember.java` *(abstract, implements `Exportable` and `Chargeable`)*, `models/StudentMember.java`, `models/FacultyMember.java`
+- `models/Chargeable.java`, `models/InvalidMemberException.java`, `models/LibraryMemberFactory.java`
+- `views/MemberTab.java`, `controllers/MemberController.java`, `data/members.csv`
+
+### Module 3: Employees / Staff
+- `models/Staff.java` *(abstract, implements `Exportable`)*, `models/Librarian.java`, `models/LibraryAssistant.java`
+- `models/InvalidStaffException.java`, `models/StaffFactory.java`
+- `views/StaffTab.java`, `controllers/StaffController.java`, `data/staff.csv`
+
+### Module 4: E-Resources (Digital Resources)
+- `models/DigitalResource.java` *(abstract, implements `Exportable` and `Chargeable`)*, `models/EBookLicense.java`, `models/DatabaseSubscription.java`
+- `models/Chargeable.java`, `models/InvalidResourceException.java`, `models/DigitalResourceFactory.java`
+- `views/DigitalResourceTab.java`, `controllers/DigitalResourceController.java`, `data/eresources.csv`
+
+---
+
+## Requirement Map (R1–R11)
+
+| Req. | Requirement | Where / Current Status |
+| :--- | :--- | :--- |
+| **R1** | Encapsulation | `LibraryItem` (`Book`, `Magazine`), `LibraryMember` (`StudentMember`, `FacultyMember`), `Staff` (`Librarian`, `LibraryAssistant`), `DigitalResource` (`EBookLicense`, `DatabaseSubscription`), and `RoomBooking` (`QuietPodBooking`): all fields are `private`; constructors and setters validate inputs. |
+| **R2** | Inheritance & Abstraction | `LibraryItem` (`Book`, `Magazine`), `LibraryMember` (`StudentMember`, `FacultyMember`), `Staff` (`Librarian`, `LibraryAssistant`), and `DigitalResource` (`EBookLicense`, `DatabaseSubscription`) call `super(...)` and override `calculateLateFee(int)`, `calculateAnnualFee()`, `calculateMonthlySalary()`, and `calculateAnnualCost()` with distinct logic. |
+| **R3** | Polymorphism | `ItemController.calcAllTotalFees()` loops over `List<LibraryItem>`; `MemberController.updateTotalFees()` loops over `List<LibraryMember>`; `StaffController.calcTotalSalaries()` loops over `List<Staff>`; `DigitalResourceController.updateTotalCosts()` loops over `List<DigitalResource>` and displays totals in the GUI. |
+| **R4** | Interface | `models/Exportable.java` implemented across `LibraryItem`, `LibraryMember`, `Staff`, `DigitalResource`, and `RoomBooking`; `models/Chargeable.java` implemented by `LibraryMember` and `DigitalResource`. |
+| **R5** | Collections & Generics | `models/DataStore.java` stores `List<LibraryItem>`, `List<LibraryMember>`, `List<Staff>`, `List<DigitalResource>`, and `List<DataChangeListener>` using generic `ArrayList` collections (zero raw types). |
+| **R6** | Custom Exceptions | `InvalidItemException` (Module 1), `InvalidMemberException` (Module 2), `InvalidStaffException` (Module 3), `InvalidResourceException` (Module 4), and `InvalidBookingException` (Module 5); thrown in models, caught in GUI controllers, and displayed via JavaFX `Alert`. |
+| **R7** | File I/O | `ItemController` (`data/items.csv`), `MemberController` (`data/members.csv`), `StaffController` (`data/staff.csv`), and `DigitalResourceController` (`data/eresources.csv`) auto-load on startup without crashing on missing files and save rows via `Exportable.toCsvRow()`. |
+| **R8** | JavaFX GUI & Lambdas | `LibraryMain.java` (`TabPane`), `views/ItemTab.java`, `views/MemberTab.java`, `views/StaffTab.java`, `views/DigitalResourceTab.java`, and lambda handlers (`e -> ...`) in `ItemController`, `MemberController`, `StaffController`, and `DigitalResourceController`. |
+| **R9** | MVC Separation | Model classes in `models/` have zero `javafx` imports; GUI tabs live in `views/` and controllers in `controllers/`. |
+| **R10** | Singleton & Observer | `models/DataStore.java` (`private` constructor + `getInstance()`) notifies registered `DataChangeListener` controllers (`onDataChanged()`). |
+| **R11** | UML Diagram & README | `README.md` updated with Modules 1–4 and the requirement map. UML Diagram: *(Add PNG/PDF file before submission)* |
+
+---
+
+## How to Run
+
+```bash
 mvn clean javafx:run
+```
+
+---
+
+## UML Diagram
