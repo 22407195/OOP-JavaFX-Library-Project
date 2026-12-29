@@ -1,7 +1,12 @@
 package views;
 
 import java.time.LocalDate;
+import java.util.List;
+import java.util.Locale;
+
+import controllers.BookingController;
 import models.*;
+
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import javafx.geometry.Insets;
@@ -14,7 +19,8 @@ import javafx.geometry.Insets;
 public class BookingTab extends Tab {
 
     private ListView<RoomBooking> list = new ListView<>();
-    private Label total = new Label("Total Fee: 0.00");
+    private Label total = new Label("Total Fee: $0.00");
+    private BookingController controller;
 
     public BookingTab() {
 
@@ -22,50 +28,96 @@ public class BookingTab extends Tab {
         setClosable(false);
 
         TextField bookingId = new TextField();
+        bookingId.setPromptText("Booking ID (e.g. B001)");
+
         TextField memberId = new TextField();
+        memberId.setPromptText("Member ID");
+
         TextField hours = new TextField();
+        hours.setPromptText("Booking Hours");
+
         TextField rate = new TextField();
+        rate.setPromptText("Base Rate ($)");
+
         TextField attendees = new TextField();
+        attendees.setPromptText("Number of Attendees");
 
         DatePicker date = new DatePicker(LocalDate.now());
+        date.setMaxWidth(Double.MAX_VALUE);
 
         ComboBox<String> type = new ComboBox<>();
+
         type.getItems().addAll("Quiet Pod", "Group Room");
         type.setValue("Quiet Pod");
+        type.setMaxWidth(Double.MAX_VALUE);
 
         CheckBox monitor = new CheckBox("Monitor");
         CheckBox projector = new CheckBox("Projector");
 
         Button add = new Button("Add");
         Button delete = new Button("Delete");
+        Button save = new Button("Save");
+        Button load = new Button("Load");
 
-        GridPane form = new GridPane();
+        Button calculate = new Button("Calc Selected");
+        Label selectedFee = new Label("Selected: $0.00");
 
-        form.setHgap(10);
-        form.setVgap(10);
+        VBox groupOptions = new VBox(6, attendees, projector);
 
-        form.addRow(0, new Label("Booking ID:"), bookingId);
-        form.addRow(1, new Label("Member ID:"), memberId);
-        form.addRow(2, new Label("Date:"), date);
-        form.addRow(3, new Label("Hours:"), hours);
-        form.addRow(4, new Label("Base Rate:"), rate);
-        form.addRow(5, new Label("Type:"), type);
-        form.addRow(6, new Label("Attendees:"), attendees);
-        form.addRow(7, monitor, projector);
+        groupOptions.setVisible(false);
+        groupOptions.setManaged(false);
+
+        type.setOnAction(e -> {
+
+            boolean group = type.getValue().equals("Group Room");
+
+            groupOptions.setVisible(group);
+            groupOptions.setManaged(group);
+
+            monitor.setVisible(!group);
+            monitor.setManaged(!group);
+        });
+
+        VBox form = new VBox(6,
+                type,
+                bookingId,
+                memberId,
+                date,
+                hours,
+                rate,
+                monitor,
+                groupOptions,
+                new HBox(6, add, delete),
+                new HBox(6, save, load));
+
+        form.setPrefWidth(230);
+        form.setMinWidth(230);
 
         list.setCellFactory(view -> new ListCell<RoomBooking>() {
 
             @Override
             protected void updateItem(RoomBooking booking, boolean empty) {
+
                 super.updateItem(booking, empty);
 
                 if (empty || booking == null) {
+
                     setText(null);
+
                 } else {
-                    setText(booking.getBookingId() + " | "
-                            + booking.getMemberId() + " | "
-                            + booking.getDate() + " | Fee: "
-                            + booking.calculateBookingFee());
+
+                    String bookingType =
+                            booking instanceof QuietPodBooking
+                            ? "Quiet Pod" : "Group Room";
+
+                    setText(booking.getBookingId()
+                            + " | Member: " + booking.getMemberId()
+                            + " | " + bookingType
+                            + " | " + booking.getDate()
+                            + " | " + booking.getHours() + " hrs"
+                            + " | Fee: "
+                            + String.format(Locale.US, "$%.2f",
+                                    booking.calculateBookingFee()));
                 }
             }
         });
@@ -73,57 +125,83 @@ public class BookingTab extends Tab {
         add.setOnAction(e -> {
             try {
 
-                RoomBooking booking;
+                int h = Integer.parseInt(hours.getText().trim());
+                double r = Double.parseDouble(rate.getText().trim());
 
-                int h = Integer.parseInt(hours.getText());
-                double r = Double.parseDouble(rate.getText());
+                RoomBooking booking;
 
                 if (type.getValue().equals("Quiet Pod")) {
 
                     booking = new QuietPodBooking(
                             bookingId.getText(), memberId.getText(),
-                            date.getValue(), h, r, monitor.isSelected());
+                            date.getValue(), h, r,
+                            monitor.isSelected());
 
                 } else {
 
                     booking = new GroupRoomBooking(
                             bookingId.getText(), memberId.getText(),
                             date.getValue(), h, r,
-                            Integer.parseInt(attendees.getText()),
+                            Integer.parseInt(attendees.getText().trim()),
                             projector.isSelected());
                 }
 
-                for (RoomBooking b : list.getItems()) {
-                    if (b.getBookingId().equals(booking.getBookingId())) {
-                        throw new InvalidBookingException("Duplicate booking ID");
-                    }
-                }
-
-                list.getItems().add(booking);
-                updateTotal();
+                controller.registerBooking(booking);
 
             } catch (NumberFormatException ex) {
+
                 showError("Invalid numeric input");
 
             } catch (InvalidBookingException ex) {
+
                 showError(ex.getMessage());
             }
         });
 
         delete.setOnAction(e -> {
 
-            RoomBooking selected = list.getSelectionModel().getSelectedItem();
+            RoomBooking selected =
+                    list.getSelectionModel().getSelectedItem();
 
             if (selected != null) {
-                list.getItems().remove(selected);
-                updateTotal();
+                controller.cancelBooking(selected);
+                selectedFee.setText("Selected: $0.00");
             } else {
                 showError("Select a booking");
             }
         });
 
-        VBox layout = new VBox(10, form,
-                new HBox(10, add, delete), list, total);
+        save.setOnAction(e -> controller.saveQuietly());
+
+        load.setOnAction(e -> {
+            controller.restoreBookings();
+            selectedFee.setText("Selected: $0.00");
+        });
+
+        calculate.setOnAction(e -> {
+
+            RoomBooking selected =
+                    list.getSelectionModel().getSelectedItem();
+
+            if (selected != null) {
+
+                selectedFee.setText(String.format(
+                        Locale.US, "Selected: $%.2f",
+                        selected.calculateBookingFee()));
+
+            } else {
+                showError("Select a booking");
+            }
+        });
+
+        HBox bottom = new HBox(12, calculate, selectedFee, total);
+
+        VBox right = new VBox(8, list, bottom);
+
+        VBox.setVgrow(list, Priority.ALWAYS);
+        HBox.setHgrow(right, Priority.ALWAYS);
+
+        HBox layout = new HBox(12, form, right);
 
         layout.setPadding(new Insets(10));
 
@@ -138,7 +216,8 @@ public class BookingTab extends Tab {
             sum += booking.calculateBookingFee();
         }
 
-        total.setText(String.format("Total Fee: %.2f", sum));
+        total.setText(
+                String.format(Locale.US, "Total Fee: $%.2f", sum));
     }
 
     private void showError(String message) {
@@ -146,5 +225,15 @@ public class BookingTab extends Tab {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setContentText(message);
         alert.showAndWait();
+    }
+
+    public void attachController(BookingController controller) {
+        this.controller = controller;
+    }
+
+    public void refreshBookings(List<RoomBooking> bookings) {
+
+        list.getItems().setAll(bookings);
+        updateTotal();
     }
 }
