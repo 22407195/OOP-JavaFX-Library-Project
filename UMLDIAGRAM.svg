@@ -1,0 +1,957 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="9771" height="3938" viewBox="0 0 9771 3938" role="img" aria-label="Complete Java UML Class Diagram">
+<style>
+  svg { background: #181a1f; font-family: 'Segoe UI', system-ui, sans-serif; }
+  .cluster rect { fill: rgba(255,255,255,0.03); stroke: #4b5263; stroke-width: 1.5; stroke-dasharray: 6 4; }
+  .cluster text { fill: #abb2bf; font-size: 14px; font-weight: 700; letter-spacing: 0.5px; }
+  .node rect.card-bg { fill: #21252b; stroke: #5c6370; stroke-width: 1.6; }
+  .node.interface rect.card-bg { stroke: #4fc1ff; }
+  .node.abstract rect.card-bg { stroke: #c678dd; }
+  .node.exception rect.card-bg { stroke: #e06c75; }
+  .node.external rect.card-bg { stroke: #7f848e; stroke-dasharray: 5 3; fill: #1b1e23; }
+  .node text { fill: #e0e0e0; font-family: 'Cascadia Code', 'Fira Code', monospace; }
+  .node .stereotype { font-size: 11px; fill: #98c379; }
+  .node.interface .stereotype { fill: #4fc1ff; }
+  .node.abstract .stereotype { fill: #c678dd; }
+  .node.exception .stereotype { fill: #e06c75; }
+  .node.external .stereotype { fill: #7f848e; }
+  .node .type-name { font-size: 14px; font-weight: 700; fill: #e5c07b; }
+  .node.interface .type-name { fill: #61afef; }
+  .node.abstract .type-name { fill: #c678dd; font-style: italic; }
+  .node.exception .type-name { fill: #e06c75; }
+  .node.external .type-name { fill: #abb2bf; }
+  .node .member { font-size: 11px; fill: #dcdfe4; }
+  .node .member.static { text-decoration: underline; }
+  .node .member.abstract { font-style: italic; }
+  .node line { stroke: #3e4451; stroke-width: 1.2; }
+  .edge path { fill: none; stroke-width: 1.5; }
+  .edge.extends path { stroke: #98c379; }
+  .edge.implements path { stroke: #61afef; stroke-dasharray: 6 4; }
+  .edge.association path, .edge.singleton path { stroke: #e5c07b; }
+  .edge.dependency path { stroke: #abb2bf; stroke-dasharray: 4 3; }
+  .edge text { fill: #cfd6e2; font-size: 10.5px; text-anchor: middle; paint-order: stroke; stroke: #181a1f; stroke-width: 4px; font-family: 'Segoe UI', sans-serif; }
+  .legend rect { fill: #21252b; stroke: #4b5263; stroke-width: 1.5; }
+  .legend text { fill: #dcdfe4; font-size: 12px; }
+</style>
+<defs>
+  <marker id="extends-arrow" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="strokeWidth">
+    <path d="M1,1 L11,6 L1,11 Z" fill="#181a1f" stroke="#98c379" stroke-width="1.5"/>
+  </marker>
+  <marker id="implements-arrow" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="strokeWidth">
+    <path d="M1,1 L11,6 L1,11 Z" fill="#181a1f" stroke="#61afef" stroke-width="1.5"/>
+  </marker>
+  <marker id="association-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="strokeWidth">
+    <path d="M1,1 L9,5 L1,9" fill="none" stroke="#e5c07b" stroke-width="1.6"/>
+  </marker>
+  <marker id="dependency-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="strokeWidth">
+    <path d="M1,1 L9,5 L1,9" fill="none" stroke="#abb2bf" stroke-width="1.5"/>
+  </marker>
+</defs>
+<g class="clusters">
+<g class="cluster"><rect x="769.5" y="568.0" width="8116.5" height="582.0" rx="10"/><text x="783.5" y="588.0">package views</text></g>
+<g class="cluster"><rect x="742.5" y="1170.0" width="8170.5" height="456.0" rx="10"/><text x="756.5" y="1190.0">package controllers</text></g>
+<g class="cluster"><rect x="52.0" y="1666.0" width="9667.0" height="2012.0" rx="10"/><text x="66.0" y="1686.0">package models</text></g>
+</g>
+<g class="edges">
+<g class="edge extends"><path d="M4885.5,246.0 C4885.5,211.0 4885.5,211.0 4885.5,176.0" marker-end="url(#extends-arrow)"/><text x="4885.5" y="206.0">extends</text></g>
+<g class="edge extends"><path d="M1062.5,866.0 C2919.0,866.0 2919.0,491.0 4775.5,491.0" marker-end="url(#extends-arrow)"/><text x="2919.0" y="673.5">extends</text></g>
+<g class="edge extends"><path d="M474.0,3022.0 C474.0,2959.0 930.0,2959.0 930.0,2896.0" marker-end="url(#extends-arrow)"/><text x="702.0" y="2954.0">extends</text></g>
+<g class="edge extends"><path d="M1338.0,3022.0 C1338.0,2959.0 930.0,2959.0 930.0,2896.0" marker-end="url(#extends-arrow)"/><text x="1134.0" y="2954.0">extends</text></g>
+<g class="edge extends"><path d="M1239.5,3565.0 C3007.5,3565.0 3007.5,3789.0 4775.5,3789.0" marker-end="url(#extends-arrow)"/><text x="3007.5" y="3672.0">extends</text></g>
+<g class="edge extends"><path d="M2907.5,839.0 C3841.5,839.0 3841.5,491.0 4775.5,491.0" marker-end="url(#extends-arrow)"/><text x="3841.5" y="660.0">extends</text></g>
+<g class="edge extends"><path d="M2299.0,3022.0 C2299.0,2977.0 2768.5,2977.0 2768.5,2932.0" marker-end="url(#extends-arrow)"/><text x="2533.8" y="2972.0">extends</text></g>
+<g class="edge extends"><path d="M3241.5,3022.0 C3241.5,2977.0 2768.5,2977.0 2768.5,2932.0" marker-end="url(#extends-arrow)"/><text x="3005.0" y="2972.0">extends</text></g>
+<g class="edge extends"><path d="M3091.5,3565.0 C3933.5,3565.0 3933.5,3789.0 4775.5,3789.0" marker-end="url(#extends-arrow)"/><text x="3933.5" y="3672.0">extends</text></g>
+<g class="edge extends"><path d="M4644.5,610.0 C4644.5,575.0 4885.5,575.0 4885.5,540.0" marker-end="url(#extends-arrow)"/><text x="4765.0" y="570.0">extends</text></g>
+<g class="edge extends"><path d="M4188.5,3022.0 C4188.5,2950.0 4644.5,2950.0 4644.5,2878.0" marker-end="url(#extends-arrow)"/><text x="4416.5" y="2945.0">extends</text></g>
+<g class="edge extends"><path d="M5090.0,3022.0 C5090.0,2950.0 4644.5,2950.0 4644.5,2878.0" marker-end="url(#extends-arrow)"/><text x="4867.2" y="2945.0">extends</text></g>
+<g class="edge extends"><path d="M4787.5,3614.0 C4787.5,3677.0 4885.5,3677.0 4885.5,3740.0" marker-end="url(#extends-arrow)"/><text x="4836.5" y="3672.0">extends</text></g>
+<g class="edge extends"><path d="M6500.0,857.0 C5747.8,857.0 5747.8,491.0 4995.5,491.0" marker-end="url(#extends-arrow)"/><text x="5747.8" y="669.0">extends</text></g>
+<g class="edge extends"><path d="M6068.0,3022.0 C6068.0,2950.0 6646.0,2950.0 6646.0,2878.0" marker-end="url(#extends-arrow)"/><text x="6357.0" y="2945.0">extends</text></g>
+<g class="edge extends"><path d="M7136.0,3022.0 C7136.0,2950.0 6646.0,2950.0 6646.0,2878.0" marker-end="url(#extends-arrow)"/><text x="6891.0" y="2945.0">extends</text></g>
+<g class="edge extends"><path d="M6663.5,3565.0 C5829.5,3565.0 5829.5,3789.0 4995.5,3789.0" marker-end="url(#extends-arrow)"/><text x="5829.5" y="3672.0">extends</text></g>
+<g class="edge extends"><path d="M8593.0,830.0 C6794.2,830.0 6794.2,491.0 4995.5,491.0" marker-end="url(#extends-arrow)"/><text x="6794.2" y="655.5">extends</text></g>
+<g class="edge extends"><path d="M8198.5,3022.0 C8198.5,2977.0 8725.5,2977.0 8725.5,2932.0" marker-end="url(#extends-arrow)"/><text x="8462.0" y="2972.0">extends</text></g>
+<g class="edge extends"><path d="M9178.0,3022.0 C9178.0,2977.0 8725.5,2977.0 8725.5,2932.0" marker-end="url(#extends-arrow)"/><text x="8951.8" y="2972.0">extends</text></g>
+<g class="edge extends"><path d="M8750.0,3565.0 C6872.8,3565.0 6872.8,3789.0 4995.5,3789.0" marker-end="url(#extends-arrow)"/><text x="6872.8" y="3672.0">extends</text></g>
+<g class="edge implements"><path d="M8566.0,1396.0 C6474.5,1396.0 6474.5,2027.0 4383.0,2027.0" marker-end="url(#implements-arrow)"/><text x="6474.5" y="1706.5">implements</text></g>
+<g class="edge implements"><path d="M6452.5,1396.0 C5417.8,1396.0 5417.8,2027.0 4383.0,2027.0" marker-end="url(#implements-arrow)"/><text x="5417.8" y="1706.5">implements</text></g>
+<g class="edge implements"><path d="M1089.5,1405.0 C2626.2,1405.0 2626.2,2027.0 4163.0,2027.0" marker-end="url(#implements-arrow)"/><text x="2626.2" y="1711.0">implements</text></g>
+<g class="edge implements"><path d="M2768.5,1580.0 C2768.5,1779.0 4273.0,1779.0 4273.0,1978.0" marker-end="url(#implements-arrow)"/><text x="3520.8" y="1774.0">implements</text></g>
+<g class="edge implements"><path d="M4644.5,1580.0 C4644.5,1779.0 4273.0,1779.0 4273.0,1978.0" marker-end="url(#implements-arrow)"/><text x="4458.8" y="1774.0">implements</text></g>
+<g class="edge implements"><path d="M6646.0,2456.0 C6646.0,2266.0 5154.0,2266.0 5154.0,2076.0" marker-end="url(#implements-arrow)"/><text x="5900.0" y="2261.0">implements</text></g>
+<g class="edge implements"><path d="M6646.0,2456.0 C6646.0,2266.0 5496.0,2266.0 5496.0,2076.0" marker-end="url(#implements-arrow)"/><text x="6071.0" y="2261.0">implements</text></g>
+<g class="edge implements"><path d="M1215.5,2676.0 C3129.8,2676.0 3129.8,2027.0 5044.0,2027.0" marker-end="url(#implements-arrow)"/><text x="3129.8" y="2346.5">implements</text></g>
+<g class="edge implements"><path d="M3101.5,2694.0 C4072.8,2694.0 4072.8,2027.0 5044.0,2027.0" marker-end="url(#implements-arrow)"/><text x="4072.8" y="2355.5">implements</text></g>
+<g class="edge implements"><path d="M3101.5,2694.0 C4242.8,2694.0 4242.8,2027.0 5384.0,2027.0" marker-end="url(#implements-arrow)"/><text x="4242.8" y="2355.5">implements</text></g>
+<g class="edge implements"><path d="M8375.5,2694.0 C6819.8,2694.0 6819.8,2027.0 5264.0,2027.0" marker-end="url(#implements-arrow)"/><text x="6819.8" y="2355.5">implements</text></g>
+<g class="edge implements"><path d="M8375.5,2694.0 C6991.8,2694.0 6991.8,2027.0 5608.0,2027.0" marker-end="url(#implements-arrow)"/><text x="6991.8" y="2355.5">implements</text></g>
+<g class="edge implements"><path d="M4644.5,2456.0 C4644.5,2266.0 5154.0,2266.0 5154.0,2076.0" marker-end="url(#implements-arrow)"/><text x="4899.2" y="2261.0">implements</text></g>
+<g class="edge dependency"><path d="M4773.5,304.0 C2918.0,304.0 2918.0,866.0 1062.5,866.0" marker-end="url(#dependency-arrow)"/><text x="2918.0" y="580.0">«create»</text></g>
+<g class="edge dependency"><path d="M4773.5,304.0 C2931.5,304.0 2931.5,1405.0 1089.5,1405.0" marker-end="url(#dependency-arrow)"/><text x="2931.5" y="849.5">«create»</text></g>
+<g class="edge dependency"><path d="M4773.5,304.0 C3840.5,304.0 3840.5,839.0 2907.5,839.0" marker-end="url(#dependency-arrow)"/><text x="3840.5" y="566.5">«create»</text></g>
+<g class="edge dependency"><path d="M4885.5,362.0 C4885.5,787.0 2768.5,787.0 2768.5,1212.0" marker-end="url(#dependency-arrow)"/><text x="3827.0" y="782.0">«create»</text></g>
+<g class="edge dependency"><path d="M4885.5,362.0 C4885.5,486.0 4644.5,486.0 4644.5,610.0" marker-end="url(#dependency-arrow)"/><text x="4765.0" y="481.0">«create»</text></g>
+<g class="edge dependency"><path d="M4885.5,362.0 C4885.5,787.0 4644.5,787.0 4644.5,1212.0" marker-end="url(#dependency-arrow)"/><text x="4765.0" y="782.0">«create»</text></g>
+<g class="edge dependency"><path d="M4997.5,304.0 C5748.8,304.0 5748.8,857.0 6500.0,857.0" marker-end="url(#dependency-arrow)"/><text x="5748.8" y="575.5">«create»</text></g>
+<g class="edge dependency"><path d="M4885.5,362.0 C4885.5,787.0 6646.0,787.0 6646.0,1212.0" marker-end="url(#dependency-arrow)"/><text x="5765.8" y="782.0">«create»</text></g>
+<g class="edge dependency"><path d="M4997.5,304.0 C6795.2,304.0 6795.2,830.0 8593.0,830.0" marker-end="url(#dependency-arrow)"/><text x="6795.2" y="562.0">«create»</text></g>
+<g class="edge dependency"><path d="M4997.5,304.0 C6781.8,304.0 6781.8,1396.0 8566.0,1396.0" marker-end="url(#dependency-arrow)"/><text x="6781.8" y="845.0">«create»</text></g>
+<g class="edge association"><path d="M930.0,1122.0 C930.0,1789.0 930.0,1789.0 930.0,2456.0" marker-end="url(#association-arrow)"/><text x="930.0" y="1784.0">listView (0..*)</text></g>
+<g class="edge association"><path d="M2768.5,1068.0 C2768.5,1762.0 2768.5,1762.0 2768.5,2456.0" marker-end="url(#association-arrow)"/><text x="2768.5" y="1757.0">listView (0..*)</text></g>
+<g class="edge association"><path d="M4644.5,1068.0 C4644.5,1762.0 4644.5,1762.0 4644.5,2456.0" marker-end="url(#association-arrow)"/><text x="4644.5" y="1757.0">listView (0..*)</text></g>
+<g class="edge association"><path d="M6646.0,1104.0 C6646.0,1780.0 6646.0,1780.0 6646.0,2456.0" marker-end="url(#association-arrow)"/><text x="6646.0" y="1775.0">listView (0..*)</text></g>
+<g class="edge association"><path d="M8725.5,1050.0 C8725.5,1753.0 8725.5,1753.0 8725.5,2456.0" marker-end="url(#association-arrow)"/><text x="8725.5" y="1748.0">listView (0..*)</text></g>
+<g class="edge association"><path d="M930.0,1212.0 C930.0,1167.0 930.0,1167.0 930.0,1122.0" marker-end="url(#association-arrow)"/><text x="930.0" y="1162.0">view (1)</text></g>
+<g class="edge association"><path d="M1089.5,1405.0 C2796.2,1405.0 2796.2,2027.0 4503.0,2027.0" marker-end="url(#association-arrow)"/><text x="2796.2" y="1711.0">store (1)</text></g>
+<g class="edge dependency"><path d="M930.0,1598.0 C930.0,2557.0 770.0,2557.0 770.0,3516.0" marker-end="url(#dependency-arrow)"/><text x="850.0" y="2552.0">«use»</text></g>
+<g class="edge dependency"><path d="M930.0,1598.0 C930.0,2557.0 1093.5,2557.0 1093.5,3516.0" marker-end="url(#dependency-arrow)"/><text x="1011.8" y="2552.0">«catches»</text></g>
+<g class="edge association"><path d="M2768.5,1212.0 C2768.5,1140.0 2768.5,1140.0 2768.5,1068.0" marker-end="url(#association-arrow)"/><text x="2768.5" y="1135.0">view (1)</text></g>
+<g class="edge association"><path d="M2928.0,1396.0 C3715.5,1396.0 3715.5,2027.0 4503.0,2027.0" marker-end="url(#association-arrow)"/><text x="3715.5" y="1706.5">store (1)</text></g>
+<g class="edge dependency"><path d="M2768.5,1580.0 C2768.5,2548.0 2601.5,2548.0 2601.5,3516.0" marker-end="url(#dependency-arrow)"/><text x="2685.0" y="2543.0">«use»</text></g>
+<g class="edge dependency"><path d="M2768.5,1580.0 C2768.5,2548.0 2938.5,2548.0 2938.5,3516.0" marker-end="url(#dependency-arrow)"/><text x="2853.5" y="2543.0">«catches»</text></g>
+<g class="edge association"><path d="M4644.5,1212.0 C4644.5,1140.0 4644.5,1140.0 4644.5,1068.0" marker-end="url(#association-arrow)"/><text x="4644.5" y="1135.0">view (1)</text></g>
+<g class="edge association"><path d="M4644.5,1580.0 C4644.5,1644.0 4713.5,1644.0 4713.5,1708.0" marker-end="url(#association-arrow)"/><text x="4679.0" y="1639.0">store (1)</text></g>
+<g class="edge dependency"><path d="M4644.5,1580.0 C4644.5,2548.0 4481.0,2548.0 4481.0,3516.0" marker-end="url(#dependency-arrow)"/><text x="4562.8" y="2543.0">«use»</text></g>
+<g class="edge dependency"><path d="M4644.5,1580.0 C4644.5,2548.0 4787.5,2548.0 4787.5,3516.0" marker-end="url(#dependency-arrow)"/><text x="4716.0" y="2543.0">«catches»</text></g>
+<g class="edge association"><path d="M6646.0,1212.0 C6646.0,1158.0 6646.0,1158.0 6646.0,1104.0" marker-end="url(#association-arrow)"/><text x="6646.0" y="1153.0">view (1)</text></g>
+<g class="edge association"><path d="M6452.5,1396.0 C5688.2,1396.0 5688.2,2027.0 4924.0,2027.0" marker-end="url(#association-arrow)"/><text x="5688.2" y="1706.5">store (1)</text></g>
+<g class="edge dependency"><path d="M6646.0,1580.0 C6646.0,2548.0 6472.5,2548.0 6472.5,3516.0" marker-end="url(#dependency-arrow)"/><text x="6559.2" y="2543.0">«use»</text></g>
+<g class="edge dependency"><path d="M6646.0,1580.0 C6646.0,2548.0 6823.0,2548.0 6823.0,3516.0" marker-end="url(#dependency-arrow)"/><text x="6734.5" y="2543.0">«catches»</text></g>
+<g class="edge association"><path d="M8725.5,1212.0 C8725.5,1131.0 8725.5,1131.0 8725.5,1050.0" marker-end="url(#association-arrow)"/><text x="8725.5" y="1126.0">view (1)</text></g>
+<g class="edge association"><path d="M8566.0,1396.0 C6745.0,1396.0 6745.0,2027.0 4924.0,2027.0" marker-end="url(#association-arrow)"/><text x="6745.0" y="1706.5">store (1)</text></g>
+<g class="edge dependency"><path d="M8725.5,1580.0 C8725.5,2548.0 8555.5,2548.0 8555.5,3516.0" marker-end="url(#dependency-arrow)"/><text x="8640.5" y="2543.0">«use»</text></g>
+<g class="edge dependency"><path d="M8725.5,1580.0 C8725.5,2548.0 8906.0,2548.0 8906.0,3516.0" marker-end="url(#dependency-arrow)"/><text x="8815.8" y="2543.0">«catches»</text></g>
+<g class="edge singleton"><path d="M4924.0,1753.0 C4999.0,1743.0 4999.0,1813.0 4924.0,1803.0" marker-end="url(#association-arrow)"/><text x="4989.0" y="1778.0">instance (1)</text></g>
+<g class="edge association"><path d="M4503.0,2027.0 C4443.0,2027.0 4443.0,2027.0 4383.0,2027.0" marker-end="url(#association-arrow)"/><text x="4443.0" y="2022.0">listeners (0..*)</text></g>
+<g class="edge association"><path d="M4503.0,2027.0 C2859.2,2027.0 2859.2,2676.0 1215.5,2676.0" marker-end="url(#association-arrow)"/><text x="2859.2" y="2346.5">items (0..*)</text></g>
+<g class="edge association"><path d="M4503.0,2027.0 C3802.2,2027.0 3802.2,2694.0 3101.5,2694.0" marker-end="url(#association-arrow)"/><text x="3802.2" y="2355.5">members (0..*)</text></g>
+<g class="edge association"><path d="M4713.5,2346.0 C4713.5,2401.0 4644.5,2401.0 4644.5,2456.0" marker-end="url(#association-arrow)"/><text x="4679.0" y="2396.0">staff (0..*)</text></g>
+<g class="edge association"><path d="M4924.0,2027.0 C5640.5,2027.0 5640.5,2667.0 6357.0,2667.0" marker-end="url(#association-arrow)"/><text x="5640.5" y="2342.0">resources (0..*)</text></g>
+<g class="edge association"><path d="M4924.0,2027.0 C6649.8,2027.0 6649.8,2694.0 8375.5,2694.0" marker-end="url(#association-arrow)"/><text x="6649.8" y="2355.5">bookings (0..*)</text></g>
+<g class="edge dependency"><path d="M4713.5,2346.0 C4713.5,2931.0 1093.5,2931.0 1093.5,3516.0" marker-end="url(#dependency-arrow)"/><text x="2903.5" y="2926.0">«throws»</text></g>
+<g class="edge dependency"><path d="M4713.5,2346.0 C4713.5,2931.0 2938.5,2931.0 2938.5,3516.0" marker-end="url(#dependency-arrow)"/><text x="3826.0" y="2926.0">«throws»</text></g>
+<g class="edge dependency"><path d="M4713.5,2346.0 C4713.5,2931.0 4787.5,2931.0 4787.5,3516.0" marker-end="url(#dependency-arrow)"/><text x="4750.5" y="2926.0">«throws»</text></g>
+<g class="edge dependency"><path d="M4713.5,2346.0 C4713.5,2931.0 6823.0,2931.0 6823.0,3516.0" marker-end="url(#dependency-arrow)"/><text x="5768.2" y="2926.0">«throws»</text></g>
+<g class="edge dependency"><path d="M4713.5,2346.0 C4713.5,2931.0 8906.0,2931.0 8906.0,3516.0" marker-end="url(#dependency-arrow)"/><text x="6809.8" y="2926.0">«throws»</text></g>
+<g class="edge dependency"><path d="M770.0,3516.0 C770.0,3462.0 474.0,3462.0 474.0,3408.0" marker-end="url(#dependency-arrow)"/><text x="622.0" y="3457.0">«create»</text></g>
+<g class="edge dependency"><path d="M770.0,3516.0 C770.0,3471.0 1338.0,3471.0 1338.0,3426.0" marker-end="url(#dependency-arrow)"/><text x="1054.0" y="3466.0">«create»</text></g>
+<g class="edge dependency"><path d="M919.5,3574.0 C933.5,3574.0 933.5,3565.0 947.5,3565.0" marker-end="url(#dependency-arrow)"/><text x="933.5" y="3564.5">«throws»</text></g>
+<g class="edge dependency"><path d="M930.0,2896.0 C930.0,3206.0 1093.5,3206.0 1093.5,3516.0" marker-end="url(#dependency-arrow)"/><text x="1011.8" y="3201.0">«throws»</text></g>
+<g class="edge dependency"><path d="M2601.5,3516.0 C2601.5,3408.0 2299.0,3408.0 2299.0,3300.0" marker-end="url(#dependency-arrow)"/><text x="2450.2" y="3403.0">«create»</text></g>
+<g class="edge dependency"><path d="M2601.5,3516.0 C2601.5,3408.0 3241.5,3408.0 3241.5,3300.0" marker-end="url(#dependency-arrow)"/><text x="2921.5" y="3403.0">«create»</text></g>
+<g class="edge dependency"><path d="M2757.5,3565.0 C2771.5,3565.0 2771.5,3565.0 2785.5,3565.0" marker-end="url(#dependency-arrow)"/><text x="2771.5" y="3560.0">«throws»</text></g>
+<g class="edge dependency"><path d="M2768.5,2932.0 C2768.5,3224.0 2938.5,3224.0 2938.5,3516.0" marker-end="url(#dependency-arrow)"/><text x="2853.5" y="3219.0">«throws»</text></g>
+<g class="edge dependency"><path d="M4481.0,3516.0 C4481.0,3426.0 4188.5,3426.0 4188.5,3336.0" marker-end="url(#dependency-arrow)"/><text x="4334.8" y="3421.0">«create»</text></g>
+<g class="edge dependency"><path d="M4481.0,3516.0 C4481.0,3444.0 5090.0,3444.0 5090.0,3372.0" marker-end="url(#dependency-arrow)"/><text x="4785.5" y="3439.0">«create»</text></g>
+<g class="edge dependency"><path d="M4610.0,3574.0 C4624.0,3574.0 4624.0,3565.0 4638.0,3565.0" marker-end="url(#dependency-arrow)"/><text x="4624.0" y="3564.5">«throws»</text></g>
+<g class="edge dependency"><path d="M4644.5,2878.0 C4644.5,3197.0 4787.5,3197.0 4787.5,3516.0" marker-end="url(#dependency-arrow)"/><text x="4716.0" y="3192.0">«throws»</text></g>
+<g class="edge dependency"><path d="M6472.5,3516.0 C6472.5,3435.0 6068.0,3435.0 6068.0,3354.0" marker-end="url(#dependency-arrow)"/><text x="6270.2" y="3430.0">«create»</text></g>
+<g class="edge dependency"><path d="M6472.5,3516.0 C6472.5,3462.0 7136.0,3462.0 7136.0,3408.0" marker-end="url(#dependency-arrow)"/><text x="6804.2" y="3457.0">«create»</text></g>
+<g class="edge dependency"><path d="M6635.5,3565.0 C6649.5,3565.0 6649.5,3565.0 6663.5,3565.0" marker-end="url(#dependency-arrow)"/><text x="6649.5" y="3560.0">«throws»</text></g>
+<g class="edge dependency"><path d="M6646.0,2878.0 C6646.0,3197.0 6823.0,3197.0 6823.0,3516.0" marker-end="url(#dependency-arrow)"/><text x="6734.5" y="3192.0">«throws»</text></g>
+<g class="edge dependency"><path d="M8555.5,3516.0 C8555.5,3390.0 8198.5,3390.0 8198.5,3264.0" marker-end="url(#dependency-arrow)"/><text x="8377.0" y="3385.0">«create»</text></g>
+<g class="edge dependency"><path d="M8555.5,3516.0 C8555.5,3417.0 9178.0,3417.0 9178.0,3318.0" marker-end="url(#dependency-arrow)"/><text x="8866.8" y="3412.0">«create»</text></g>
+<g class="edge dependency"><path d="M8722.0,3583.0 C8736.0,3583.0 8736.0,3565.0 8750.0,3565.0" marker-end="url(#dependency-arrow)"/><text x="8736.0" y="3569.0">«throws»</text></g>
+<g class="edge dependency"><path d="M8725.5,2932.0 C8725.5,3224.0 8906.0,3224.0 8906.0,3516.0" marker-end="url(#dependency-arrow)"/><text x="8815.8" y="3219.0">«throws»</text></g>
+</g>
+<g class="nodes">
+<g class="node class" transform="translate(4773.5,246.0)">
+<rect class="card-bg" width="224" height="116" rx="7"/>
+<text class="stereotype" x="14" y="20">«class»</text>
+<text class="type-name" x="14" y="42">LibraryMain</text>
+<line x1="0" y1="56" x2="224" y2="56"/>
+<line x1="0" y1="68" x2="224" y2="68"/>
+<text class="member" x="14" y="86">+ start(Stage stage) : void</text>
+<text class="member static" x="14" y="104">+ main(String[] args) : void</text>
+</g>
+<g class="node class" transform="translate(8566.0,1212.0)">
+<rect class="card-bg" width="319" height="368" rx="7"/>
+<text class="stereotype" x="14" y="20">«class»</text>
+<text class="type-name" x="14" y="42">BookingController</text>
+<line x1="0" y1="56" x2="319" y2="56"/>
+<text class="member static" x="14" y="74">- FILE : String</text>
+<text class="member" x="14" y="92">- view : BookingTab</text>
+<text class="member" x="14" y="110">- store : DataStore</text>
+<line x1="0" y1="122" x2="319" y2="122"/>
+<text class="member" x="14" y="140">+ BookingController(BookingTab view)</text>
+<text class="member" x="14" y="158">+ onDataChanged() : void</text>
+<text class="member" x="14" y="176">- updateFields() : void</text>
+<text class="member" x="14" y="194">- addBooking() : void</text>
+<text class="member" x="14" y="212">- clearForm() : void</text>
+<text class="member" x="14" y="230">- deleteBooking() : void</text>
+<text class="member" x="14" y="248">- calcSelectedFee() : void</text>
+<text class="member" x="14" y="266">- updateTotalFees() : void</text>
+<text class="member" x="14" y="284">+ saveQuietly() : void</text>
+<text class="member" x="14" y="302">- saveCsv(boolean showPopup) : void</text>
+<text class="member" x="14" y="320">- loadCsv(boolean showMissingAlert) : void</text>
+<text class="member" x="14" y="338">- showError(String msg) : void</text>
+<text class="member" x="14" y="356">- showInfo(String msg) : void</text>
+</g>
+<g class="node class" transform="translate(6452.5,1212.0)">
+<rect class="card-bg" width="387" height="368" rx="7"/>
+<text class="stereotype" x="14" y="20">«class»</text>
+<text class="type-name" x="14" y="42">DigitalResourceController</text>
+<line x1="0" y1="56" x2="387" y2="56"/>
+<text class="member static" x="14" y="74">- FILE : String</text>
+<text class="member" x="14" y="92">- view : DigitalResourceTab</text>
+<text class="member" x="14" y="110">- store : DataStore</text>
+<line x1="0" y1="122" x2="387" y2="122"/>
+<text class="member" x="14" y="140">+ DigitalResourceController(DigitalResourceTab view)</text>
+<text class="member" x="14" y="158">+ onDataChanged() : void</text>
+<text class="member" x="14" y="176">- updateFields() : void</text>
+<text class="member" x="14" y="194">- addResource() : void</text>
+<text class="member" x="14" y="212">- clearForm() : void</text>
+<text class="member" x="14" y="230">- deleteResource() : void</text>
+<text class="member" x="14" y="248">- calcSelectedCost() : void</text>
+<text class="member" x="14" y="266">- updateTotalCosts() : void</text>
+<text class="member" x="14" y="284">+ saveQuietly() : void</text>
+<text class="member" x="14" y="302">- saveCsv(boolean showPopup) : void</text>
+<text class="member" x="14" y="320">- loadCsv(boolean showMissingAlert) : void</text>
+<text class="member" x="14" y="338">- showError(String msg) : void</text>
+<text class="member" x="14" y="356">- showInfo(String msg) : void</text>
+</g>
+<g class="node class" transform="translate(770.5,1212.0)">
+<rect class="card-bg" width="319" height="386" rx="7"/>
+<text class="stereotype" x="14" y="20">«class»</text>
+<text class="type-name" x="14" y="42">ItemController</text>
+<line x1="0" y1="56" x2="319" y2="56"/>
+<text class="member static" x="14" y="74">- FILE : String</text>
+<text class="member" x="14" y="92">- view : ItemTab</text>
+<text class="member" x="14" y="110">- store : DataStore</text>
+<line x1="0" y1="122" x2="319" y2="122"/>
+<text class="member" x="14" y="140">+ ItemController(ItemTab view)</text>
+<text class="member" x="14" y="158">+ onDataChanged() : void</text>
+<text class="member" x="14" y="176">- updateFields() : void</text>
+<text class="member" x="14" y="194">- addItem() : void</text>
+<text class="member" x="14" y="212">- clearForm() : void</text>
+<text class="member" x="14" y="230">- deleteItem() : void</text>
+<text class="member" x="14" y="248">- calcTotalFees() : void</text>
+<text class="member" x="14" y="266">+ calcAllTotalFees() : void</text>
+<text class="member" x="14" y="284">- updateTotalLateFeesQuietly() : void</text>
+<text class="member" x="14" y="302">+ saveQuietly() : void</text>
+<text class="member" x="14" y="320">- saveCsv(boolean showPopup) : void</text>
+<text class="member" x="14" y="338">- loadCsv(boolean showMissingAlert) : void</text>
+<text class="member" x="14" y="356">- showError(String msg) : void</text>
+<text class="member" x="14" y="374">- showInfo(String msg) : void</text>
+</g>
+<g class="node class" transform="translate(2609.0,1212.0)">
+<rect class="card-bg" width="319" height="368" rx="7"/>
+<text class="stereotype" x="14" y="20">«class»</text>
+<text class="type-name" x="14" y="42">MemberController</text>
+<line x1="0" y1="56" x2="319" y2="56"/>
+<text class="member static" x="14" y="74">- FILE : String</text>
+<text class="member" x="14" y="92">- view : MemberTab</text>
+<text class="member" x="14" y="110">- store : DataStore</text>
+<line x1="0" y1="122" x2="319" y2="122"/>
+<text class="member" x="14" y="140">+ MemberController(MemberTab view)</text>
+<text class="member" x="14" y="158">+ onDataChanged() : void</text>
+<text class="member" x="14" y="176">- updateFields() : void</text>
+<text class="member" x="14" y="194">- addMember() : void</text>
+<text class="member" x="14" y="212">- clearForm() : void</text>
+<text class="member" x="14" y="230">- deleteMember() : void</text>
+<text class="member" x="14" y="248">- calcSelectedFee() : void</text>
+<text class="member" x="14" y="266">- updateTotalFees() : void</text>
+<text class="member" x="14" y="284">+ saveQuietly() : void</text>
+<text class="member" x="14" y="302">- saveCsv(boolean showPopup) : void</text>
+<text class="member" x="14" y="320">- loadCsv(boolean showMissingAlert) : void</text>
+<text class="member" x="14" y="338">- showError(String msg) : void</text>
+<text class="member" x="14" y="356">- showInfo(String msg) : void</text>
+</g>
+<g class="node class" transform="translate(4485.0,1212.0)">
+<rect class="card-bg" width="319" height="368" rx="7"/>
+<text class="stereotype" x="14" y="20">«class»</text>
+<text class="type-name" x="14" y="42">StaffController</text>
+<line x1="0" y1="56" x2="319" y2="56"/>
+<text class="member static" x="14" y="74">- FILE : String</text>
+<text class="member" x="14" y="92">- view : StaffTab</text>
+<text class="member" x="14" y="110">- store : DataStore</text>
+<line x1="0" y1="122" x2="319" y2="122"/>
+<text class="member" x="14" y="140">+ StaffController(StaffTab view)</text>
+<text class="member" x="14" y="158">+ onDataChanged() : void</text>
+<text class="member" x="14" y="176">- updateFields() : void</text>
+<text class="member" x="14" y="194">- addStaff() : void</text>
+<text class="member" x="14" y="212">- clearForm() : void</text>
+<text class="member" x="14" y="230">- deleteStaff() : void</text>
+<text class="member" x="14" y="248">- calcSelectedSalary() : void</text>
+<text class="member" x="14" y="266">- calcTotalSalaries() : void</text>
+<text class="member" x="14" y="284">+ saveQuietly() : void</text>
+<text class="member" x="14" y="302">- saveCsv(boolean showPopup) : void</text>
+<text class="member" x="14" y="320">- loadCsv(boolean showMissingAlert) : void</text>
+<text class="member" x="14" y="338">- showError(String msg) : void</text>
+<text class="member" x="14" y="356">- showInfo(String msg) : void</text>
+</g>
+<g class="node class" transform="translate(80.0,3022.0)">
+<rect class="card-bg" width="788" height="386" rx="7"/>
+<text class="stereotype" x="14" y="20">«class»</text>
+<text class="type-name" x="14" y="42">Book</text>
+<line x1="0" y1="56" x2="788" y2="56"/>
+<text class="member static" x="14" y="74">- GRACE_DAYS : int</text>
+<text class="member static" x="14" y="92">- DAILY_RATE : double</text>
+<text class="member static" x="14" y="110">- ITEM_TYPE : String</text>
+<text class="member" x="14" y="128">- author : String</text>
+<text class="member" x="14" y="146">- isbn : String</text>
+<text class="member" x="14" y="164">- pages : int</text>
+<line x1="0" y1="176" x2="788" y2="176"/>
+<text class="member" x="14" y="194">+ Book(String itemId, String title, double baseValue, int yearPublished, String author, String isbn, int pages)</text>
+<text class="member" x="14" y="212">+ calculateLateFee(int daysLate) : double</text>
+<text class="member" x="14" y="230">+ getItemType() : String</text>
+<text class="member" x="14" y="248">+ getDetailsSummary() : String</text>
+<text class="member" x="14" y="266">+ toCsvRow() : String</text>
+<text class="member" x="14" y="284">+ getAuthor() : String</text>
+<text class="member" x="14" y="302">+ setAuthor(String author) : void</text>
+<text class="member" x="14" y="320">+ getIsbn() : String</text>
+<text class="member" x="14" y="338">+ setIsbn(String isbn) : void</text>
+<text class="member" x="14" y="356">+ getPages() : int</text>
+<text class="member" x="14" y="374">+ setPages(int pages) : void</text>
+</g>
+<g class="node interface" transform="translate(5384.0,1978.0)">
+<rect class="card-bg" width="224" height="98" rx="7"/>
+<text class="stereotype" x="14" y="20">«interface»</text>
+<text class="type-name" x="14" y="42">Chargeable</text>
+<line x1="0" y1="56" x2="224" y2="56"/>
+<line x1="0" y1="68" x2="224" y2="68"/>
+<text class="member abstract" x="14" y="86">+ getChargeAmount() : double</text>
+</g>
+<g class="node interface" transform="translate(4163.0,1978.0)">
+<rect class="card-bg" width="220" height="98" rx="7"/>
+<text class="stereotype" x="14" y="20">«interface»</text>
+<text class="type-name" x="14" y="42">DataChangeListener</text>
+<line x1="0" y1="56" x2="220" y2="56"/>
+<line x1="0" y1="68" x2="220" y2="68"/>
+<text class="member abstract" x="14" y="86">+ onDataChanged() : void</text>
+</g>
+<g class="node class" transform="translate(4503.0,1708.0)">
+<rect class="card-bg" width="421" height="638" rx="7"/>
+<text class="stereotype" x="14" y="20">«singleton»</text>
+<text class="type-name" x="14" y="42">DataStore</text>
+<line x1="0" y1="56" x2="421" y2="56"/>
+<text class="member static" x="14" y="74">- instance : DataStore</text>
+<text class="member" x="14" y="92">- items : List&lt;LibraryItem&gt;</text>
+<text class="member" x="14" y="110">- members : List&lt;LibraryMember&gt;</text>
+<text class="member" x="14" y="128">- staff : List&lt;Staff&gt;</text>
+<text class="member" x="14" y="146">- resources : List&lt;DigitalResource&gt;</text>
+<text class="member" x="14" y="164">- listeners : List&lt;DataChangeListener&gt;</text>
+<text class="member" x="14" y="182">- bookings : List&lt;RoomBooking&gt;</text>
+<line x1="0" y1="194" x2="421" y2="194"/>
+<text class="member" x="14" y="212">- DataStore()</text>
+<text class="member static" x="14" y="230">+ getInstance() : DataStore</text>
+<text class="member" x="14" y="248">+ addListener(DataChangeListener listener) : void</text>
+<text class="member" x="14" y="266">- notifyListeners() : void</text>
+<text class="member" x="14" y="284">+ getItems() : List&lt;LibraryItem&gt;</text>
+<text class="member" x="14" y="302">+ addItem(LibraryItem item) : void</text>
+<text class="member" x="14" y="320">+ removeItem(LibraryItem item) : void</text>
+<text class="member" x="14" y="338">+ setItems(List&lt;LibraryItem&gt; newItems) : void</text>
+<text class="member" x="14" y="356">+ getMembers() : List&lt;LibraryMember&gt;</text>
+<text class="member" x="14" y="374">+ addMember(LibraryMember member) : void</text>
+<text class="member" x="14" y="392">+ removeMember(LibraryMember member) : void</text>
+<text class="member" x="14" y="410">+ setMembers(List&lt;LibraryMember&gt; newMembers) : void</text>
+<text class="member" x="14" y="428">+ getStaff() : List&lt;Staff&gt;</text>
+<text class="member" x="14" y="446">+ addStaff(Staff member) : void</text>
+<text class="member" x="14" y="464">+ removeStaff(Staff member) : void</text>
+<text class="member" x="14" y="482">+ setStaff(List&lt;Staff&gt; newStaff) : void</text>
+<text class="member" x="14" y="500">+ getResources() : List&lt;DigitalResource&gt;</text>
+<text class="member" x="14" y="518">+ addResource(DigitalResource resource) : void</text>
+<text class="member" x="14" y="536">+ removeResource(DigitalResource resource) : void</text>
+<text class="member" x="14" y="554">+ setResources(List&lt;DigitalResource&gt; newResources) : void</text>
+<text class="member" x="14" y="572">+ getBookings() : List&lt;RoomBooking&gt;</text>
+<text class="member" x="14" y="590">+ addBooking(RoomBooking booking) : void</text>
+<text class="member" x="14" y="608">+ removeBooking(RoomBooking booking) : void</text>
+<text class="member" x="14" y="626">+ setBookings(List&lt;RoomBooking&gt; newBookings) : void</text>
+</g>
+<g class="node class" transform="translate(6572.0,3022.0)">
+<rect class="card-bg" width="1128" height="386" rx="7"/>
+<text class="stereotype" x="14" y="20">«class»</text>
+<text class="type-name" x="14" y="42">DatabaseSubscription</text>
+<line x1="0" y1="56" x2="1128" y2="56"/>
+<text class="member" x="14" y="74">- baseTierFee : double</text>
+<text class="member" x="14" y="92">- includedCap : int</text>
+<text class="member" x="14" y="110">- overageRate : double</text>
+<text class="member" x="14" y="128">- contractYears : int</text>
+<line x1="0" y1="140" x2="1128" y2="140"/>
+<text class="member" x="14" y="158">+ DatabaseSubscription(String resourceId, String title, String vendor, int seatCount, double baseTierFee, int includedCap, double overageRate, int contractYears)</text>
+<text class="member" x="14" y="176">+ calculateAnnualCost() : double</text>
+<text class="member" x="14" y="194">+ getResourceType() : String</text>
+<text class="member" x="14" y="212">+ getDetailsSummary() : String</text>
+<text class="member" x="14" y="230">+ toCsvRow() : String</text>
+<text class="member" x="14" y="248">+ getBaseTierFee() : double</text>
+<text class="member" x="14" y="266">+ setBaseTierFee(double baseTierFee) : void</text>
+<text class="member" x="14" y="284">+ getIncludedCap() : int</text>
+<text class="member" x="14" y="302">+ setIncludedCap(int includedCap) : void</text>
+<text class="member" x="14" y="320">+ getOverageRate() : double</text>
+<text class="member" x="14" y="338">+ setOverageRate(double overageRate) : void</text>
+<text class="member" x="14" y="356">+ getContractYears() : int</text>
+<text class="member" x="14" y="374">+ setContractYears(int contractYears) : void</text>
+</g>
+<g class="node abstract" transform="translate(6357.0,2456.0)">
+<rect class="card-bg" width="578" height="422" rx="7"/>
+<text class="stereotype" x="14" y="20">«abstract»</text>
+<text class="type-name" x="14" y="42">DigitalResource</text>
+<line x1="0" y1="56" x2="578" y2="56"/>
+<text class="member" x="14" y="74">- resourceId : String</text>
+<text class="member" x="14" y="92">- title : String</text>
+<text class="member" x="14" y="110">- vendor : String</text>
+<text class="member" x="14" y="128">- seatCount : int</text>
+<line x1="0" y1="140" x2="578" y2="140"/>
+<text class="member" x="14" y="158">+ DigitalResource(String resourceId, String title, String vendor, int seatCount)</text>
+<text class="member abstract" x="14" y="176">+ calculateAnnualCost() : double</text>
+<text class="member abstract" x="14" y="194">+ getResourceType() : String</text>
+<text class="member abstract" x="14" y="212">+ getDetailsSummary() : String</text>
+<text class="member" x="14" y="230">+ getChargeAmount() : double</text>
+<text class="member static" x="14" y="248"># validateText(String value, String fieldName) : String</text>
+<text class="member" x="14" y="266">+ getResourceId() : String</text>
+<text class="member" x="14" y="284">+ setResourceId(String resourceId) : void</text>
+<text class="member" x="14" y="302">+ getTitle() : String</text>
+<text class="member" x="14" y="320">+ setTitle(String title) : void</text>
+<text class="member" x="14" y="338">+ getVendor() : String</text>
+<text class="member" x="14" y="356">+ setVendor(String vendor) : void</text>
+<text class="member" x="14" y="374">+ getSeatCount() : int</text>
+<text class="member" x="14" y="392">+ setSeatCount(int seatCount) : void</text>
+<text class="member" x="14" y="410">+ toString() : String</text>
+</g>
+<g class="node class" transform="translate(6309.5,3516.0)">
+<rect class="card-bg" width="326" height="98" rx="7"/>
+<text class="stereotype" x="14" y="20">«factory»</text>
+<text class="type-name" x="14" y="42">DigitalResourceFactory</text>
+<line x1="0" y1="56" x2="326" y2="56"/>
+<line x1="0" y1="68" x2="326" y2="68"/>
+<text class="member static" x="14" y="86">+ fromCsvRow(String line) : DigitalResource</text>
+</g>
+<g class="node class" transform="translate(5592.0,3022.0)">
+<rect class="card-bg" width="952" height="332" rx="7"/>
+<text class="stereotype" x="14" y="20">«class»</text>
+<text class="type-name" x="14" y="42">EBookLicense</text>
+<line x1="0" y1="56" x2="952" y2="56"/>
+<text class="member" x="14" y="74">- pricePerSeat : double</text>
+<text class="member" x="14" y="92">- isNewLicense : boolean</text>
+<text class="member" x="14" y="110">- drmFee : double</text>
+<line x1="0" y1="122" x2="952" y2="122"/>
+<text class="member" x="14" y="140">+ EBookLicense(String resourceId, String title, String vendor, int seatCount, double pricePerSeat, boolean isNewLicense, double drmFee)</text>
+<text class="member" x="14" y="158">+ calculateAnnualCost() : double</text>
+<text class="member" x="14" y="176">+ getResourceType() : String</text>
+<text class="member" x="14" y="194">+ getDetailsSummary() : String</text>
+<text class="member" x="14" y="212">+ toCsvRow() : String</text>
+<text class="member" x="14" y="230">+ getPricePerSeat() : double</text>
+<text class="member" x="14" y="248">+ setPricePerSeat(double pricePerSeat) : void</text>
+<text class="member" x="14" y="266">+ isNewLicense() : boolean</text>
+<text class="member" x="14" y="284">+ setNewLicense(boolean isNewLicense) : void</text>
+<text class="member" x="14" y="302">+ getDrmFee() : double</text>
+<text class="member" x="14" y="320">+ setDrmFee(double drmFee) : void</text>
+</g>
+<g class="node interface" transform="translate(5044.0,1978.0)">
+<rect class="card-bg" width="220" height="98" rx="7"/>
+<text class="stereotype" x="14" y="20">«interface»</text>
+<text class="type-name" x="14" y="42">Exportable</text>
+<line x1="0" y1="56" x2="220" y2="56"/>
+<line x1="0" y1="68" x2="220" y2="68"/>
+<text class="member abstract" x="14" y="86">+ toCsvRow() : String</text>
+</g>
+<g class="node class" transform="translate(2786.0,3022.0)">
+<rect class="card-bg" width="911" height="278" rx="7"/>
+<text class="stereotype" x="14" y="20">«class»</text>
+<text class="type-name" x="14" y="42">FacultyMember</text>
+<line x1="0" y1="56" x2="911" y2="56"/>
+<text class="member" x="14" y="74">- department : String</text>
+<text class="member" x="14" y="92">- tenured : boolean</text>
+<line x1="0" y1="104" x2="911" y2="104"/>
+<text class="member" x="14" y="122">+ FacultyMember(String memberId, String fullName, String email, int joinYear, double baseFee, String department, boolean tenured)</text>
+<text class="member" x="14" y="140">+ calculateAnnualFee() : double</text>
+<text class="member" x="14" y="158">+ getMemberType() : String</text>
+<text class="member" x="14" y="176">+ getDetailsSummary() : String</text>
+<text class="member" x="14" y="194">+ toCsvRow() : String</text>
+<text class="member" x="14" y="212">+ getDepartment() : String</text>
+<text class="member" x="14" y="230">+ setDepartment(String department) : void</text>
+<text class="member" x="14" y="248">+ isTenured() : boolean</text>
+<text class="member" x="14" y="266">+ setTenured(boolean tenured) : void</text>
+</g>
+<g class="node class" transform="translate(8665.0,3022.0)">
+<rect class="card-bg" width="1026" height="296" rx="7"/>
+<text class="stereotype" x="14" y="20">«class»</text>
+<text class="type-name" x="14" y="42">GroupRoomBooking</text>
+<line x1="0" y1="56" x2="1026" y2="56"/>
+<text class="member static" x="14" y="74">- BOOKING_TYPE : String</text>
+<text class="member" x="14" y="92">- attendeeCount : int</text>
+<text class="member" x="14" y="110">- needsProjector : boolean</text>
+<line x1="0" y1="122" x2="1026" y2="122"/>
+<text class="member" x="14" y="140">+ GroupRoomBooking(String bookingId, String memberId, LocalDate date, int hours, double baseHourlyRate, int attendeeCount, boolean needsProjector)</text>
+<text class="member" x="14" y="158">+ getAttendeeCount() : int</text>
+<text class="member" x="14" y="176">+ setAttendeeCount(int attendeeCount) : void</text>
+<text class="member" x="14" y="194">+ isNeedsProjector() : boolean</text>
+<text class="member" x="14" y="212">+ setNeedsProjector(boolean needsProjector) : void</text>
+<text class="member" x="14" y="230">+ calculateBookingFee() : double</text>
+<text class="member" x="14" y="248">+ getBookingType() : String</text>
+<text class="member" x="14" y="266">+ getDetailsSummary() : String</text>
+<text class="member" x="14" y="284">+ toCsvRow() : String</text>
+</g>
+<g class="node exception" transform="translate(8750.0,3516.0)">
+<rect class="card-bg" width="312" height="98" rx="7"/>
+<text class="stereotype" x="14" y="20">«exception»</text>
+<text class="type-name" x="14" y="42">InvalidBookingException</text>
+<line x1="0" y1="56" x2="312" y2="56"/>
+<line x1="0" y1="68" x2="312" y2="68"/>
+<text class="member" x="14" y="86">+ InvalidBookingException(String message)</text>
+</g>
+<g class="node exception" transform="translate(947.5,3516.0)">
+<rect class="card-bg" width="292" height="98" rx="7"/>
+<text class="stereotype" x="14" y="20">«exception»</text>
+<text class="type-name" x="14" y="42">InvalidItemException</text>
+<line x1="0" y1="56" x2="292" y2="56"/>
+<line x1="0" y1="68" x2="292" y2="68"/>
+<text class="member" x="14" y="86">+ InvalidItemException(String message)</text>
+</g>
+<g class="node exception" transform="translate(2785.5,3516.0)">
+<rect class="card-bg" width="306" height="98" rx="7"/>
+<text class="stereotype" x="14" y="20">«exception»</text>
+<text class="type-name" x="14" y="42">InvalidMemberException</text>
+<line x1="0" y1="56" x2="306" y2="56"/>
+<line x1="0" y1="68" x2="306" y2="68"/>
+<text class="member" x="14" y="86">+ InvalidMemberException(String message)</text>
+</g>
+<g class="node exception" transform="translate(6663.5,3516.0)">
+<rect class="card-bg" width="319" height="98" rx="7"/>
+<text class="stereotype" x="14" y="20">«exception»</text>
+<text class="type-name" x="14" y="42">InvalidResourceException</text>
+<line x1="0" y1="56" x2="319" y2="56"/>
+<line x1="0" y1="68" x2="319" y2="68"/>
+<text class="member" x="14" y="86">+ InvalidResourceException(String message)</text>
+</g>
+<g class="node exception" transform="translate(4638.0,3516.0)">
+<rect class="card-bg" width="299" height="98" rx="7"/>
+<text class="stereotype" x="14" y="20">«exception»</text>
+<text class="type-name" x="14" y="42">InvalidStaffException</text>
+<line x1="0" y1="56" x2="299" y2="56"/>
+<line x1="0" y1="68" x2="299" y2="68"/>
+<text class="member" x="14" y="86">+ InvalidStaffException(String message)</text>
+</g>
+<g class="node class" transform="translate(3757.0,3022.0)">
+<rect class="card-bg" width="863" height="314" rx="7"/>
+<text class="stereotype" x="14" y="20">«class»</text>
+<text class="type-name" x="14" y="42">Librarian</text>
+<line x1="0" y1="56" x2="863" y2="56"/>
+<text class="member static" x="14" y="74">- STAFF_TYPE : String</text>
+<text class="member static" x="14" y="92">- SECTION_BONUS : double</text>
+<text class="member" x="14" y="110">- certAllowance : double</text>
+<text class="member" x="14" y="128">- sectionsManaged : int</text>
+<line x1="0" y1="140" x2="863" y2="140"/>
+<text class="member" x="14" y="158">+ Librarian(String staffId, String fullName, double baseRate, String shiftCode, double certAllowance, int sectionsManaged)</text>
+<text class="member" x="14" y="176">+ calculateMonthlySalary() : double</text>
+<text class="member" x="14" y="194">+ getStaffType() : String</text>
+<text class="member" x="14" y="212">+ getDetailsSummary() : String</text>
+<text class="member" x="14" y="230">+ toCsvRow() : String</text>
+<text class="member" x="14" y="248">+ getCertAllowance() : double</text>
+<text class="member" x="14" y="266">+ setCertAllowance(double certAllowance) : void</text>
+<text class="member" x="14" y="284">+ getSectionsManaged() : int</text>
+<text class="member" x="14" y="302">+ setSectionsManaged(int sectionsManaged) : void</text>
+</g>
+<g class="node class" transform="translate(4648.0,3022.0)">
+<rect class="card-bg" width="884" height="350" rx="7"/>
+<text class="stereotype" x="14" y="20">«class»</text>
+<text class="type-name" x="14" y="42">LibraryAssistant</text>
+<line x1="0" y1="56" x2="884" y2="56"/>
+<text class="member static" x="14" y="74">- STAFF_TYPE : String</text>
+<text class="member static" x="14" y="92">- REGULAR_HOURS_LIMIT : double</text>
+<text class="member static" x="14" y="110">- OVERTIME_MULTIPLIER : double</text>
+<text class="member static" x="14" y="128">- WEEKEND_SHIFT_DIFFERENTIAL : double</text>
+<text class="member" x="14" y="146">- hoursWorked : double</text>
+<text class="member" x="14" y="164">- weekendShifts : int</text>
+<line x1="0" y1="176" x2="884" y2="176"/>
+<text class="member" x="14" y="194">+ LibraryAssistant(String staffId, String fullName, double baseRate, String shiftCode, double hoursWorked, int weekendShifts)</text>
+<text class="member" x="14" y="212">+ calculateMonthlySalary() : double</text>
+<text class="member" x="14" y="230">+ getStaffType() : String</text>
+<text class="member" x="14" y="248">+ getDetailsSummary() : String</text>
+<text class="member" x="14" y="266">+ toCsvRow() : String</text>
+<text class="member" x="14" y="284">+ getHoursWorked() : double</text>
+<text class="member" x="14" y="302">+ setHoursWorked(double hoursWorked) : void</text>
+<text class="member" x="14" y="320">+ getWeekendShifts() : int</text>
+<text class="member" x="14" y="338">+ setWeekendShifts(int weekendShifts) : void</text>
+</g>
+<g class="node abstract" transform="translate(644.5,2456.0)">
+<rect class="card-bg" width="571" height="440" rx="7"/>
+<text class="stereotype" x="14" y="20">«abstract»</text>
+<text class="type-name" x="14" y="42">LibraryItem</text>
+<line x1="0" y1="56" x2="571" y2="56"/>
+<text class="member static" x="14" y="74">- MIN_PUBLICATION_YEAR : int</text>
+<text class="member" x="14" y="92">- itemId : String</text>
+<text class="member" x="14" y="110">- title : String</text>
+<text class="member" x="14" y="128">- baseValue : double</text>
+<text class="member" x="14" y="146">- yearPublished : int</text>
+<line x1="0" y1="158" x2="571" y2="158"/>
+<text class="member" x="14" y="176">+ LibraryItem(String itemId, String title, double baseValue, int yearPublished)</text>
+<text class="member abstract" x="14" y="194">+ calculateLateFee(int daysLate) : double</text>
+<text class="member abstract" x="14" y="212">+ getItemType() : String</text>
+<text class="member abstract" x="14" y="230">+ getDetailsSummary() : String</text>
+<text class="member static" x="14" y="248"># requireSafeText(String value, String fieldName) : String</text>
+<text class="member static" x="14" y="266"># requireNonNegativeDays(int daysLate) : void</text>
+<text class="member" x="14" y="284">+ getItemId() : String</text>
+<text class="member" x="14" y="302">+ setItemId(String itemId) : void</text>
+<text class="member" x="14" y="320">+ getTitle() : String</text>
+<text class="member" x="14" y="338">+ setTitle(String title) : void</text>
+<text class="member" x="14" y="356">+ getBaseValue() : double</text>
+<text class="member" x="14" y="374">+ setBaseValue(double baseValue) : void</text>
+<text class="member" x="14" y="392">+ getYearPublished() : int</text>
+<text class="member" x="14" y="410">+ setYearPublished(int yearPublished) : void</text>
+<text class="member" x="14" y="428">+ toString() : String</text>
+</g>
+<g class="node class" transform="translate(620.5,3516.0)">
+<rect class="card-bg" width="299" height="116" rx="7"/>
+<text class="stereotype" x="14" y="20">«factory»</text>
+<text class="type-name" x="14" y="42">LibraryItemFactory</text>
+<line x1="0" y1="56" x2="299" y2="56"/>
+<line x1="0" y1="68" x2="299" y2="68"/>
+<text class="member" x="14" y="86">- LibraryItemFactory()</text>
+<text class="member static" x="14" y="104">+ fromCsvRow(String line) : LibraryItem</text>
+</g>
+<g class="node abstract" transform="translate(2435.5,2456.0)">
+<rect class="card-bg" width="666" height="476" rx="7"/>
+<text class="stereotype" x="14" y="20">«abstract»</text>
+<text class="type-name" x="14" y="42">LibraryMember</text>
+<line x1="0" y1="56" x2="666" y2="56"/>
+<text class="member" x="14" y="74">- memberId : String</text>
+<text class="member" x="14" y="92">- fullName : String</text>
+<text class="member" x="14" y="110">- email : String</text>
+<text class="member" x="14" y="128">- joinYear : int</text>
+<text class="member" x="14" y="146">- baseFee : double</text>
+<line x1="0" y1="158" x2="666" y2="158"/>
+<text class="member" x="14" y="176">+ LibraryMember(String memberId, String fullName, String email, int joinYear, double baseFee)</text>
+<text class="member abstract" x="14" y="194">+ calculateAnnualFee() : double</text>
+<text class="member abstract" x="14" y="212">+ getMemberType() : String</text>
+<text class="member abstract" x="14" y="230">+ getDetailsSummary() : String</text>
+<text class="member" x="14" y="248">+ getChargeAmount() : double</text>
+<text class="member static" x="14" y="266"># validateText(String value, String fieldName) : String</text>
+<text class="member" x="14" y="284">+ getMemberId() : String</text>
+<text class="member" x="14" y="302">+ setMemberId(String memberId) : void</text>
+<text class="member" x="14" y="320">+ getFullName() : String</text>
+<text class="member" x="14" y="338">+ setFullName(String fullName) : void</text>
+<text class="member" x="14" y="356">+ getEmail() : String</text>
+<text class="member" x="14" y="374">+ setEmail(String email) : void</text>
+<text class="member" x="14" y="392">+ getJoinYear() : int</text>
+<text class="member" x="14" y="410">+ setJoinYear(int joinYear) : void</text>
+<text class="member" x="14" y="428">+ getBaseFee() : double</text>
+<text class="member" x="14" y="446">+ setBaseFee(double baseFee) : void</text>
+<text class="member" x="14" y="464">+ toString() : String</text>
+</g>
+<g class="node class" transform="translate(2445.5,3516.0)">
+<rect class="card-bg" width="312" height="98" rx="7"/>
+<text class="stereotype" x="14" y="20">«factory»</text>
+<text class="type-name" x="14" y="42">LibraryMemberFactory</text>
+<line x1="0" y1="56" x2="312" y2="56"/>
+<line x1="0" y1="68" x2="312" y2="68"/>
+<text class="member static" x="14" y="86">+ fromCsvRow(String line) : LibraryMember</text>
+</g>
+<g class="node class" transform="translate(896.0,3022.0)">
+<rect class="card-bg" width="884" height="404" rx="7"/>
+<text class="stereotype" x="14" y="20">«class»</text>
+<text class="type-name" x="14" y="42">Magazine</text>
+<line x1="0" y1="56" x2="884" y2="56"/>
+<text class="member static" x="14" y="74">- HANDLING_FEE : double</text>
+<text class="member static" x="14" y="92">- DAILY_RATE : double</text>
+<text class="member static" x="14" y="110">- ITEM_TYPE : String</text>
+<text class="member" x="14" y="128">- issueNumber : int</text>
+<text class="member" x="14" y="146">- month : String</text>
+<text class="member" x="14" y="164">- archived : boolean</text>
+<line x1="0" y1="176" x2="884" y2="176"/>
+<text class="member" x="14" y="194">+ private static final String[] VALID_MONTHS =()</text>
+<text class="member" x="14" y="212">+ Magazine(String itemId, String title, double baseValue, int yearPublished, int issueNumber, String month, boolean archived)</text>
+<text class="member" x="14" y="230">+ calculateLateFee(int daysLate) : double</text>
+<text class="member" x="14" y="248">+ getItemType() : String</text>
+<text class="member" x="14" y="266">+ getDetailsSummary() : String</text>
+<text class="member" x="14" y="284">+ toCsvRow() : String</text>
+<text class="member" x="14" y="302">+ getIssueNumber() : int</text>
+<text class="member" x="14" y="320">+ setIssueNumber(int issueNumber) : void</text>
+<text class="member" x="14" y="338">+ getMonth() : String</text>
+<text class="member" x="14" y="356">+ setMonth(String month) : void</text>
+<text class="member" x="14" y="374">+ isArchived() : boolean</text>
+<text class="member" x="14" y="392">+ setArchived(boolean archived) : void</text>
+</g>
+<g class="node class" transform="translate(7760.0,3022.0)">
+<rect class="card-bg" width="877" height="242" rx="7"/>
+<text class="stereotype" x="14" y="20">«class»</text>
+<text class="type-name" x="14" y="42">QuietPodBooking</text>
+<line x1="0" y1="56" x2="877" y2="56"/>
+<text class="member static" x="14" y="74">- BOOKING_TYPE : String</text>
+<text class="member" x="14" y="92">- needsMonitor : boolean</text>
+<line x1="0" y1="104" x2="877" y2="104"/>
+<text class="member" x="14" y="122">+ QuietPodBooking(String bookingId, String memberId, LocalDate date, int hours, double baseHourlyRate, boolean needsMonitor)</text>
+<text class="member" x="14" y="140">+ isNeedsMonitor() : boolean</text>
+<text class="member" x="14" y="158">+ setNeedsMonitor(boolean needsMonitor) : void</text>
+<text class="member" x="14" y="176">+ calculateBookingFee() : double</text>
+<text class="member" x="14" y="194">+ getBookingType() : String</text>
+<text class="member" x="14" y="212">+ getDetailsSummary() : String</text>
+<text class="member" x="14" y="230">+ toCsvRow() : String</text>
+</g>
+<g class="node abstract" transform="translate(8375.5,2456.0)">
+<rect class="card-bg" width="700" height="476" rx="7"/>
+<text class="stereotype" x="14" y="20">«abstract»</text>
+<text class="type-name" x="14" y="42">RoomBooking</text>
+<line x1="0" y1="56" x2="700" y2="56"/>
+<text class="member" x="14" y="74">- bookingId : String</text>
+<text class="member" x="14" y="92">- memberId : String</text>
+<text class="member" x="14" y="110">- date : LocalDate</text>
+<text class="member" x="14" y="128">- hours : int</text>
+<text class="member" x="14" y="146">- baseHourlyRate : double</text>
+<line x1="0" y1="158" x2="700" y2="158"/>
+<text class="member" x="14" y="176">+ RoomBooking(String bookingId, String memberId, LocalDate date, int hours, double baseHourlyRate)</text>
+<text class="member abstract" x="14" y="194">+ calculateBookingFee() : double</text>
+<text class="member abstract" x="14" y="212">+ getBookingType() : String</text>
+<text class="member abstract" x="14" y="230">+ getDetailsSummary() : String</text>
+<text class="member" x="14" y="248">+ getChargeAmount() : double</text>
+<text class="member static" x="14" y="266"># requireSafeText(String value, String fieldName) : String</text>
+<text class="member" x="14" y="284">+ getBookingId() : String</text>
+<text class="member" x="14" y="302">+ setBookingId(String bookingId) : void</text>
+<text class="member" x="14" y="320">+ getMemberId() : String</text>
+<text class="member" x="14" y="338">+ setMemberId(String memberId) : void</text>
+<text class="member" x="14" y="356">+ getDate() : LocalDate</text>
+<text class="member" x="14" y="374">+ setDate(LocalDate date) : void</text>
+<text class="member" x="14" y="392">+ getHours() : int</text>
+<text class="member" x="14" y="410">+ setHours(int hours) : void</text>
+<text class="member" x="14" y="428">+ getBaseHourlyRate() : double</text>
+<text class="member" x="14" y="446">+ setBaseHourlyRate(double baseHourlyRate) : void</text>
+<text class="member" x="14" y="464">+ toString() : String</text>
+</g>
+<g class="node class" transform="translate(8389.0,3516.0)">
+<rect class="card-bg" width="333" height="134" rx="7"/>
+<text class="stereotype" x="14" y="20">«factory»</text>
+<text class="type-name" x="14" y="42">RoomBookingFactory</text>
+<line x1="0" y1="56" x2="333" y2="56"/>
+<line x1="0" y1="68" x2="333" y2="68"/>
+<text class="member" x="14" y="86">- RoomBookingFactory()</text>
+<text class="member static" x="14" y="104">+ fromCsvRow(String line) : RoomBooking</text>
+<text class="member static" x="14" y="122">- parseStrictBoolean(String value) : boolean</text>
+</g>
+<g class="node abstract" transform="translate(4372.5,2456.0)">
+<rect class="card-bg" width="544" height="422" rx="7"/>
+<text class="stereotype" x="14" y="20">«abstract»</text>
+<text class="type-name" x="14" y="42">Staff</text>
+<line x1="0" y1="56" x2="544" y2="56"/>
+<text class="member" x="14" y="74">- staffId : String</text>
+<text class="member" x="14" y="92">- fullName : String</text>
+<text class="member" x="14" y="110">- baseRate : double</text>
+<text class="member" x="14" y="128">- shiftCode : String</text>
+<line x1="0" y1="140" x2="544" y2="140"/>
+<text class="member" x="14" y="158">+ private static final String[] VALID_SHIFTS =()</text>
+<text class="member" x="14" y="176">+ Staff(String staffId, String fullName, double baseRate, String shiftCode)</text>
+<text class="member abstract" x="14" y="194">+ calculateMonthlySalary() : double</text>
+<text class="member abstract" x="14" y="212">+ getStaffType() : String</text>
+<text class="member abstract" x="14" y="230">+ getDetailsSummary() : String</text>
+<text class="member static" x="14" y="248"># requireSafeText(String value, String fieldName) : String</text>
+<text class="member" x="14" y="266">+ getStaffId() : String</text>
+<text class="member" x="14" y="284">+ setStaffId(String staffId) : void</text>
+<text class="member" x="14" y="302">+ getFullName() : String</text>
+<text class="member" x="14" y="320">+ setFullName(String fullName) : void</text>
+<text class="member" x="14" y="338">+ getBaseRate() : double</text>
+<text class="member" x="14" y="356">+ setBaseRate(double baseRate) : void</text>
+<text class="member" x="14" y="374">+ getShiftCode() : String</text>
+<text class="member" x="14" y="392">+ setShiftCode(String shiftCode) : void</text>
+<text class="member" x="14" y="410">+ toString() : String</text>
+</g>
+<g class="node class" transform="translate(4352.0,3516.0)">
+<rect class="card-bg" width="258" height="116" rx="7"/>
+<text class="stereotype" x="14" y="20">«factory»</text>
+<text class="type-name" x="14" y="42">StaffFactory</text>
+<line x1="0" y1="56" x2="258" y2="56"/>
+<line x1="0" y1="68" x2="258" y2="68"/>
+<text class="member" x="14" y="86">- StaffFactory()</text>
+<text class="member static" x="14" y="104">+ fromCsvRow(String line) : Staff</text>
+</g>
+<g class="node class" transform="translate(1840.0,3022.0)">
+<rect class="card-bg" width="918" height="278" rx="7"/>
+<text class="stereotype" x="14" y="20">«class»</text>
+<text class="type-name" x="14" y="42">StudentMember</text>
+<line x1="0" y1="56" x2="918" y2="56"/>
+<text class="member" x="14" y="74">- credits : int</text>
+<text class="member" x="14" y="92">- hasScholarship : boolean</text>
+<line x1="0" y1="104" x2="918" y2="104"/>
+<text class="member" x="14" y="122">+ StudentMember(String memberId, String fullName, String email, int joinYear, double baseFee, int credits, boolean hasScholarship)</text>
+<text class="member" x="14" y="140">+ calculateAnnualFee() : double</text>
+<text class="member" x="14" y="158">+ getMemberType() : String</text>
+<text class="member" x="14" y="176">+ getDetailsSummary() : String</text>
+<text class="member" x="14" y="194">+ toCsvRow() : String</text>
+<text class="member" x="14" y="212">+ getCredits() : int</text>
+<text class="member" x="14" y="230">+ setCredits(int credits) : void</text>
+<text class="member" x="14" y="248">+ isHasScholarship() : boolean</text>
+<text class="member" x="14" y="266">+ setHasScholarship(boolean hasScholarship) : void</text>
+</g>
+<g class="node class" transform="translate(8593.0,610.0)">
+<rect class="card-bg" width="265" height="440" rx="7"/>
+<text class="stereotype" x="14" y="20">«class»</text>
+<text class="type-name" x="14" y="42">BookingTab</text>
+<line x1="0" y1="56" x2="265" y2="56"/>
+<text class="member" x="14" y="74">+ typeBox : ComboBox&lt;String&gt;</text>
+<text class="member" x="14" y="92">+ bookingIdField : TextField</text>
+<text class="member" x="14" y="110">+ memberIdField : TextField</text>
+<text class="member" x="14" y="128">+ datePicker : DatePicker</text>
+<text class="member" x="14" y="146">+ hoursField : TextField</text>
+<text class="member" x="14" y="164">+ rateField : TextField</text>
+<text class="member" x="14" y="182">+ monitorBox : CheckBox</text>
+<text class="member" x="14" y="200">+ podBox : VBox</text>
+<text class="member" x="14" y="218">+ attendeesField : TextField</text>
+<text class="member" x="14" y="236">+ projectorBox : CheckBox</text>
+<text class="member" x="14" y="254">+ groupBox : VBox</text>
+<text class="member" x="14" y="272">+ addBtn : Button</text>
+<text class="member" x="14" y="290">+ deleteBtn : Button</text>
+<text class="member" x="14" y="308">+ saveBtn : Button</text>
+<text class="member" x="14" y="326">+ loadBtn : Button</text>
+<text class="member" x="14" y="344">+ calcSelectedBtn : Button</text>
+<text class="member" x="14" y="362">+ selectedFeeLabel : Label</text>
+<text class="member" x="14" y="380">+ totalFeeLabel : Label</text>
+<text class="member" x="14" y="398">+ listView : ListView&lt;RoomBooking&gt;</text>
+<line x1="0" y1="410" x2="265" y2="410"/>
+<text class="member" x="14" y="428">+ BookingTab()</text>
+</g>
+<g class="node class" transform="translate(6500.0,610.0)">
+<rect class="card-bg" width="292" height="494" rx="7"/>
+<text class="stereotype" x="14" y="20">«class»</text>
+<text class="type-name" x="14" y="42">DigitalResourceTab</text>
+<line x1="0" y1="56" x2="292" y2="56"/>
+<text class="member" x="14" y="74">+ typeBox : ComboBox&lt;String&gt;</text>
+<text class="member" x="14" y="92">+ idField : TextField</text>
+<text class="member" x="14" y="110">+ titleField : TextField</text>
+<text class="member" x="14" y="128">+ vendorField : TextField</text>
+<text class="member" x="14" y="146">+ seatCountField : TextField</text>
+<text class="member" x="14" y="164">+ pricePerSeatField : TextField</text>
+<text class="member" x="14" y="182">+ newLicenseBox : CheckBox</text>
+<text class="member" x="14" y="200">+ drmFeeField : TextField</text>
+<text class="member" x="14" y="218">+ ebookBox : VBox</text>
+<text class="member" x="14" y="236">+ baseTierFeeField : TextField</text>
+<text class="member" x="14" y="254">+ includedCapField : TextField</text>
+<text class="member" x="14" y="272">+ overageRateField : TextField</text>
+<text class="member" x="14" y="290">+ contractYearsField : TextField</text>
+<text class="member" x="14" y="308">+ databaseBox : VBox</text>
+<text class="member" x="14" y="326">+ addBtn : Button</text>
+<text class="member" x="14" y="344">+ deleteBtn : Button</text>
+<text class="member" x="14" y="362">+ saveBtn : Button</text>
+<text class="member" x="14" y="380">+ loadBtn : Button</text>
+<text class="member" x="14" y="398">+ calcSelectedBtn : Button</text>
+<text class="member" x="14" y="416">+ selectedCostLabel : Label</text>
+<text class="member" x="14" y="434">+ totalCostLabel : Label</text>
+<text class="member" x="14" y="452">+ listView : ListView&lt;DigitalResource&gt;</text>
+<line x1="0" y1="464" x2="292" y2="464"/>
+<text class="member" x="14" y="482">+ DigitalResourceTab()</text>
+</g>
+<g class="node class" transform="translate(797.5,610.0)">
+<rect class="card-bg" width="265" height="512" rx="7"/>
+<text class="stereotype" x="14" y="20">«class»</text>
+<text class="type-name" x="14" y="42">ItemTab</text>
+<line x1="0" y1="56" x2="265" y2="56"/>
+<text class="member" x="14" y="74">+ typeBox : ComboBox&lt;String&gt;</text>
+<text class="member" x="14" y="92">+ idField : TextField</text>
+<text class="member" x="14" y="110">+ titleField : TextField</text>
+<text class="member" x="14" y="128">+ valueField : TextField</text>
+<text class="member" x="14" y="146">+ yearField : TextField</text>
+<text class="member" x="14" y="164">+ authorField : TextField</text>
+<text class="member" x="14" y="182">+ isbnField : TextField</text>
+<text class="member" x="14" y="200">+ pagesField : TextField</text>
+<text class="member" x="14" y="218">+ bookBox : VBox</text>
+<text class="member" x="14" y="236">+ issueField : TextField</text>
+<text class="member" x="14" y="254">+ monthField : TextField</text>
+<text class="member" x="14" y="272">+ archivedBox : CheckBox</text>
+<text class="member" x="14" y="290">+ magBox : VBox</text>
+<text class="member" x="14" y="308">+ addBtn : Button</text>
+<text class="member" x="14" y="326">+ deleteBtn : Button</text>
+<text class="member" x="14" y="344">+ feeBtn : Button</text>
+<text class="member" x="14" y="362">+ totalLateFeeBtn : Button</text>
+<text class="member" x="14" y="380">+ saveBtn : Button</text>
+<text class="member" x="14" y="398">+ loadBtn : Button</text>
+<text class="member" x="14" y="416">+ daysLateField : TextField</text>
+<text class="member" x="14" y="434">+ totalLabel : Label</text>
+<text class="member" x="14" y="452">+ totalAllLabel : Label</text>
+<text class="member" x="14" y="470">+ listView : ListView&lt;LibraryItem&gt;</text>
+<line x1="0" y1="482" x2="265" y2="482"/>
+<text class="member" x="14" y="500">+ ItemTab()</text>
+</g>
+<g class="node class" transform="translate(2629.5,610.0)">
+<rect class="card-bg" width="278" height="458" rx="7"/>
+<text class="stereotype" x="14" y="20">«class»</text>
+<text class="type-name" x="14" y="42">MemberTab</text>
+<line x1="0" y1="56" x2="278" y2="56"/>
+<text class="member" x="14" y="74">+ typeBox : ComboBox&lt;String&gt;</text>
+<text class="member" x="14" y="92">+ idField : TextField</text>
+<text class="member" x="14" y="110">+ nameField : TextField</text>
+<text class="member" x="14" y="128">+ emailField : TextField</text>
+<text class="member" x="14" y="146">+ joinYearField : TextField</text>
+<text class="member" x="14" y="164">+ baseFeeField : TextField</text>
+<text class="member" x="14" y="182">+ creditsField : TextField</text>
+<text class="member" x="14" y="200">+ scholarshipBox : CheckBox</text>
+<text class="member" x="14" y="218">+ studentBox : VBox</text>
+<text class="member" x="14" y="236">+ departmentField : TextField</text>
+<text class="member" x="14" y="254">+ tenuredBox : CheckBox</text>
+<text class="member" x="14" y="272">+ facultyBox : VBox</text>
+<text class="member" x="14" y="290">+ addBtn : Button</text>
+<text class="member" x="14" y="308">+ deleteBtn : Button</text>
+<text class="member" x="14" y="326">+ saveBtn : Button</text>
+<text class="member" x="14" y="344">+ loadBtn : Button</text>
+<text class="member" x="14" y="362">+ calcSelectedBtn : Button</text>
+<text class="member" x="14" y="380">+ selectedFeeLabel : Label</text>
+<text class="member" x="14" y="398">+ totalFeeLabel : Label</text>
+<text class="member" x="14" y="416">+ listView : ListView&lt;LibraryMember&gt;</text>
+<line x1="0" y1="428" x2="278" y2="428"/>
+<text class="member" x="14" y="446">+ MemberTab()</text>
+</g>
+<g class="node class" transform="translate(4519.0,610.0)">
+<rect class="card-bg" width="251" height="458" rx="7"/>
+<text class="stereotype" x="14" y="20">«class»</text>
+<text class="type-name" x="14" y="42">StaffTab</text>
+<line x1="0" y1="56" x2="251" y2="56"/>
+<text class="member" x="14" y="74">+ typeBox : ComboBox&lt;String&gt;</text>
+<text class="member" x="14" y="92">+ idField : TextField</text>
+<text class="member" x="14" y="110">+ nameField : TextField</text>
+<text class="member" x="14" y="128">+ baseRateField : TextField</text>
+<text class="member" x="14" y="146">+ shiftBox : ComboBox&lt;String&gt;</text>
+<text class="member" x="14" y="164">+ certAllowanceField : TextField</text>
+<text class="member" x="14" y="182">+ sectionsField : TextField</text>
+<text class="member" x="14" y="200">+ librarianBox : VBox</text>
+<text class="member" x="14" y="218">+ hoursWorkedField : TextField</text>
+<text class="member" x="14" y="236">+ weekendShiftsField : TextField</text>
+<text class="member" x="14" y="254">+ assistantBox : VBox</text>
+<text class="member" x="14" y="272">+ addBtn : Button</text>
+<text class="member" x="14" y="290">+ deleteBtn : Button</text>
+<text class="member" x="14" y="308">+ calcSelectedBtn : Button</text>
+<text class="member" x="14" y="326">+ calcTotalBtn : Button</text>
+<text class="member" x="14" y="344">+ saveBtn : Button</text>
+<text class="member" x="14" y="362">+ loadBtn : Button</text>
+<text class="member" x="14" y="380">+ selectedSalaryLabel : Label</text>
+<text class="member" x="14" y="398">+ totalSalaryLabel : Label</text>
+<text class="member" x="14" y="416">+ listView : ListView&lt;Staff&gt;</text>
+<line x1="0" y1="428" x2="251" y2="428"/>
+<text class="member" x="14" y="446">+ StaffTab()</text>
+</g>
+<g class="node external" transform="translate(4753.0,60.0)">
+<rect class="card-bg" width="265" height="116" rx="7"/>
+<text class="stereotype" x="14" y="20">«external / abstract»</text>
+<text class="type-name" x="14" y="42">Application</text>
+<line x1="0" y1="56" x2="265" y2="56"/>
+<line x1="0" y1="68" x2="265" y2="68"/>
+<text class="member abstract" x="14" y="86">+ start(Stage primaryStage) : void</text>
+<text class="member static" x="14" y="104">+ launch(String... args) : void</text>
+</g>
+<g class="node external" transform="translate(4775.5,442.0)">
+<rect class="card-bg" width="220" height="98" rx="7"/>
+<text class="stereotype" x="14" y="20">«external»</text>
+<text class="type-name" x="14" y="42">Tab</text>
+<line x1="0" y1="56" x2="220" y2="56"/>
+<line x1="0" y1="68" x2="220" y2="68"/>
+<text class="member" x="14" y="86">+ Tab(String text)</text>
+</g>
+<g class="node external" transform="translate(4775.5,3740.0)">
+<rect class="card-bg" width="220" height="98" rx="7"/>
+<text class="stereotype" x="14" y="20">«external»</text>
+<text class="type-name" x="14" y="42">Exception</text>
+<line x1="0" y1="56" x2="220" y2="56"/>
+<line x1="0" y1="68" x2="220" y2="68"/>
+<text class="member" x="14" y="86">+ Exception(String message)</text>
+</g>
+</g>
+<g class="legend" transform="translate(80,3720)">
+  <rect width="410" height="145" rx="8"/>
+  <text x="16" y="24" font-weight="700" fill="#e5c07b">UML Legend</text>
+  <line x1="16" y1="45" x2="76" y2="45" stroke="#98c379" stroke-width="1.8" marker-end="url(#extends-arrow)"/>
+  <text x="88" y="49">Inheritance (extends)</text>
+  <line x1="16" y1="68" x2="76" y2="68" stroke="#61afef" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#implements-arrow)"/>
+  <text x="88" y="72">Interface Realization (implements)</text>
+  <line x1="16" y1="91" x2="76" y2="91" stroke="#e5c07b" stroke-width="1.8" marker-end="url(#association-arrow)"/>
+  <text x="88" y="95">Association / Singleton</text>
+  <line x1="16" y1="114" x2="76" y2="114" stroke="#abb2bf" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#dependency-arrow)"/>
+  <text x="88" y="118">Dependency («create», «use», «throws», «catches»)</text>
+  <text x="16" y="136" font-size="11" fill="#abb2bf">Underlined = static   |   Italic = abstract</text>
+</g>
+</svg>

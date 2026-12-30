@@ -57,7 +57,7 @@ JavaFX desktop application for managing library operations without a database (p
 | **R8** | JavaFX GUI & Lambdas | `LibraryMain.java` (`TabPane`), `views/ItemTab.java`, `views/MemberTab.java`, `views/StaffTab.java`, `views/DigitalResourceTab.java`, `views/BookingTab.java`, and lambda handlers (`e -> ...`) in all 5 controllers. |
 | **R9** | MVC Separation | Model classes in `models/` have zero `javafx` imports; GUI tabs live in `views/` and controllers in `controllers/`. |
 | **R10** | Singleton & Observer | `models/DataStore.java` (`private` constructor + `getInstance()`) notifies registered `DataChangeListener` controllers (`onDataChanged()`). |
-| **R11** | UML Diagram & README | `README.md` updated with Modules 1–5 and the requirement map. UML Diagram: *(Add PNG/PDF file before submission)* |
+| **R11** | UML Diagram & README | `README.md` updated with Modules 1–5 and the requirement map. UML Diagram added in [`UMLDIAGRAM.svg`](UMLDIAGRAM.svg) and [`UMLDIAGRAM.pdf`](UMLDIAGRAM.pdf). |
 
 ---
 
@@ -70,3 +70,7 @@ mvn clean javafx:run
 ---
 
 ## UML Diagram
+
+The complete project UML class diagram is available in [`UMLDIAGRAM.svg`](UMLDIAGRAM.svg) and [`UMLDIAGRAM.pdf`](UMLDIAGRAM.pdf).
+
+![UML Class Diagram](UMLDIAGRAM.svg)
